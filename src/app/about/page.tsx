@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { About } from "@/components/about";
-import { Stack } from "@/components/about-sections";
+import { Hackathons, Stack } from "@/components/about-sections";
 import { PageBody, PageHero } from "@/components/page-hero";
 import { site } from "@/lib/site";
 
@@ -27,6 +27,7 @@ export default function AboutPage() {
       />
       <PageBody>
         <About />
+        <Hackathons />
         <Stack />
       </PageBody>
     </>

@@ -271,11 +271,15 @@ is on every route, so that mismatch was on every page.
 
 ### Role rotator
 
-The hero cycles four role titles on a 2.8s interval. The full list is also
-rendered once for assistive tech with the animated copy `aria-hidden`, so
-assistive tech is not handed a different job title on every cycle. Under
-`prefers-reduced-motion` nothing rotates and all four are listed. The timer
-skips ticks while the tab is hidden.
+The hero cycles four role titles on a 4.2s interval. Each swap is a roll, not a
+crossfade: the outgoing title exits upward with a slight blur while its
+successor follows 100ms later from below the fold, so the two read as one
+continuous roll. Both legs run at the 300ms house duration; only the hold
+between titles is long. The full list is also rendered once for assistive
+tech with the animated copy `aria-hidden`, so assistive tech is not handed a
+different job title on every cycle. Under `prefers-reduced-motion` nothing
+rotates and all four are listed. The timer skips ticks while the tab is
+hidden.
 
 ### Scrolling
 

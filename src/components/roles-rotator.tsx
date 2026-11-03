@@ -5,10 +5,21 @@ import { useEffect, useState } from "react";
 import { roleTitles } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-const ROTATE_MS = 2800;
+/** How long each title holds before rolling out. */
+const ROTATE_MS = 4200;
+
+/** How many distinct titles there are — computed once, not per tick. */
+const TITLE_COUNT = roleTitles.length;
+
+type Tick = { index: number; prev: number | null };
 
 /**
  * Rotating role titles in the hero.
+ *
+ * The swap reads like a roll of paper: the active title sits in place while
+ * the previous one exits upward with a slight blur, and every other title
+ * waits below the fold for its turn. Outgoing keeps its upward exit so the
+ * two always read as one continuous roll rather than independent fades.
  *
  * Accessibility notes:
  *  - The full list is rendered once for assistive tech in a visually hidden
@@ -19,7 +30,7 @@ const ROTATE_MS = 2800;
  *    a backgrounded tab does not keep a timer alive.
  */
 export function RolesRotator() {
-  const [index, setIndex] = useState(0);
+  const [tick, setTick] = useState<Tick>({ index: 0, prev: null });
   const [reduce, setReduce] = useState(true);
 
   useEffect(() => {
@@ -35,7 +46,10 @@ export function RolesRotator() {
 
     const id = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
-      setIndex((i) => (i + 1) % roleTitles.length);
+      setTick((t) => ({
+        index: (t.index + 1) % TITLE_COUNT,
+        prev: t.index,
+      }));
     }, ROTATE_MS);
 
     return () => window.clearInterval(id);
@@ -58,6 +72,19 @@ export function RolesRotator() {
     );
   }
 
+  const rollState = (i: number) => {
+    if (i === tick.index) {
+      return "translate-y-0 opacity-100 blur-0";
+    }
+    // A single unit of delay lets the outgoing title get moving before its
+    // successor follows, so the roll visibly has a before and an after
+    // instead of both titles crossing at the same instant.
+    if (i === tick.prev) {
+      return "delay-100 -translate-y-[110%] opacity-0 blur-[2px]";
+    }
+    return "delay-300 translate-y-[110%] opacity-0 blur-[2px]";
+  };
+
   return (
     <>
       <span className="sr-only">{roleTitles.join(", ")}.</span>
@@ -69,10 +96,9 @@ export function RolesRotator() {
           <span
             key={role}
             className={cn(
-              "absolute inset-0 transition-[opacity,transform] duration-300 ease-out-expo",
-              i === index
-                ? "translate-y-0 opacity-100"
-                : "-translate-y-1/2 opacity-0",
+              "absolute inset-0 will-change-[transform,opacity,filter]",
+              "transition-[opacity,transform,filter] duration-300 ease-out-expo",
+              rollState(i),
             )}
           >
             {role}

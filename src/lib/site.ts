@@ -136,6 +136,52 @@ export const experience = [
   },
 ] as const;
 
+/**
+ * Hackathon results, newest first. `projectSlug` links the result to a project
+ * page in `projects.ts`; every entry here has a shipping project behind it.
+ */
+export const hackathons = [
+  {
+    event: "DevFest Abeokuta Buildathon",
+    organiser: "DevFest Abeokuta 2026",
+    location: "Abeokuta",
+    date: "Nov 2026",
+    project: "FarmHand",
+    projectSlug: "farmhand",
+    result: "3rd place",
+    track: "Build. Secure. Scale.",
+    summary:
+      "Podium finish for Team HackForge: a responsible-AI livestock health platform with source-labelled urgency assessments, veterinary coordination, and server-verified consultation payments.",
+  },
+  {
+    event: "Hacktoberfest Hack Day",
+    organiser: "B54 · MLH season",
+    location: "FUNAAB, Abeokuta",
+    date: "Oct 2026",
+    project: "PatchSignal",
+    projectSlug: "patchsignal",
+    result: "Winner",
+    track: "Best Open-Source AI Project",
+    summary:
+      "One of three winners from fourteen one-day teams, for an AI-assisted bug-reproduction evidence system — AI explains, deterministic rules decide, humans file.",
+  },
+  {
+    event: "G-SPARK Summit 1.0 Hackathon",
+    organiser: "G-SPARK Summit",
+    location: "FUNAAB, Abeokuta",
+    date: "May 2026",
+    project: "AgroGuardian AI",
+    projectSlug: "agroguardian-ai",
+    result: "2nd runner-up",
+    track: "₦200,000 prize",
+    summary:
+      "Top-three finish at the Agritech/AI-ML summit hackathon for the climate-smart agriculture platform — climate-risk modelling, AI diagnostics, and carbon MRV.",
+  },
+] as const;
+
+/** One hackathon result row, as rendered on /about. */
+export type HackathonResult = (typeof hackathons)[number];
+
 export const skills = [
   {
     label: "Languages",

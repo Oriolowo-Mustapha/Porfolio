@@ -21,6 +21,147 @@ export type Project = {
 
 export const projects = [
   {
+    slug: "patchsignal",
+    title: "PatchSignal",
+    category: "AI · DevTools",
+    image: "/patchsignal.png",
+    description:
+      "AI-assisted bug-reproduction evidence system that turns a vague report into a real executed test and a deterministic Reproduced, Not reproduced, or Inconclusive verdict.",
+    longDescription:
+      "PatchSignal's design thesis is that an AI-generated explanation is a hypothesis, while an observed execution result is evidence. Winner of Best Open-Source AI Project at the B54 Hacktoberfest Hack Day, FUNAAB, Abeokuta. Given a public GitHub repository, a bug report, and up to three screenshots, the backend uses open-weight Gemma 4 to extract structured, provenance-labelled evidence and open questions, pins the repository's default-branch commit, generates a candidate Vitest test, and executes target and control runs in a disposable Docker sandbox. Unit-tested deterministic rules — never the model — issue the final verdict, and every investigation ends in a markdown evidence package with a prefilled GitHub issue URL that a human files. The service is a Next.js 15 TypeScript API with Prisma and PostgreSQL, a from-scratch durable job queue with lease-based crash recovery, and a separately hosted token-authenticated Docker runner.",
+    stack: [
+      "TypeScript",
+      "Next.js 15",
+      "React 19",
+      "Prisma",
+      "PostgreSQL",
+      "Gemma 4",
+      "Gemini API",
+      "Groq",
+      "GitHub REST (Octokit)",
+      "Cloudinary",
+      "Docker",
+      "Vitest",
+      "Zod",
+      "JWT",
+      "Render",
+      "DigitalOcean Droplet",
+    ],
+    demoUrl: "https://patchsignal-backend.onrender.com",
+    backendUrl: "https://github.com/Oriolowo-Mustapha/PatchSignal----Backend",
+    modules: [
+      {
+        title: "Evidence Extraction Pipeline",
+        detail:
+          "Seven-stage investigation flow — intake, analyze, inspect, hypothesize, run, package — with 202-accepted async analysis jobs consumed by a per-process background worker and SSE progress streaming.",
+      },
+      {
+        title: "Deterministic Classification",
+        detail:
+          "Unit-tested rules decide the verdict: Reproduced requires the predicted assertion failure plus a passing control run, Not reproduced is explicitly annotated as proving no absence, and Inconclusive is a first-class honest outcome.",
+      },
+      {
+        title: "Sandboxed Untrusted Execution",
+        detail:
+          "Every run executes in a fresh Docker container with no network, a non-root UID, dropped capabilities, CPU, memory, and PID limits, a 120-second kill, and a read-only test mount — coordinated by a separate token-authenticated runner service.",
+      },
+      {
+        title: "Durable Postgres Job Queue",
+        detail:
+          "A written-from-scratch queue with compare-and-swap lease claims, two-minute leases, expired-lease recovery, and atomic one-transaction completion so a stale worker can never overwrite a newer result.",
+      },
+      {
+        title: "Prompt-Injection Defence",
+        detail:
+          "Untrusted report text and repository content are wrapped as data the model is instructed never to follow, the model has no write tools, and every extraction is Zod-validated with a bounded correction-feedback loop and 25-second deadlines.",
+      },
+      {
+        title: "Human-in-the-Loop Filing",
+        detail:
+          "Nothing is ever auto-posted to GitHub; the API returns a prefilled issue-creation URL so a maintainer reviews and files every issue themselves.",
+      },
+      {
+        title: "Open-Source Model Strategy",
+        detail:
+          "Runs Apache-2.0 open-weight Gemma 4 via the Gemini API with a Groq fallback for live-demo reliability, keeping the reasoning layer self-hostable and free of vendor lock-in.",
+      },
+    ],
+  },
+  {
+    slug: "farmhand",
+    title: "FarmHand",
+    category: "AI · AgriTech",
+    image: "/farmhand.png",
+    description:
+      "AI-assisted livestock and poultry health platform connecting smallholder Nigerian farmers to veterinarians through structured reports, vet coordination, and verified consultation payments.",
+    longDescription:
+      "FarmHand, built by Team HackForge for the DevFest Abeokuta 2026 Buildathon (theme: Build. Secure. Scale.), took 3rd place from the summit's field of teams. Farmers record a concern once — text, manual counts, photos, or voice notes in English, Yoruba, Hausa, Igbo, or Nigerian Pidgin — and Gemini with a Groq fallback structures it into fields and a source-labelled urgency assessment against a deterministic rule baseline, with the farmer reviewing and correcting before anything is confirmed. High and critical confirmations open a case file that carries into an open or targeted vet request, atomic vet acceptance, a server-generated consultation fee quote, Flutterwave payment with server-side verification and signature-checked webhooks, and a vet-authored treatment plan with dated steps and follow-ups. The platform is .NET 10 Clean Architecture with CQRS via MediatR, a Next.js 16 same-origin BFF that keeps tokens in HttpOnly cookies, PostgreSQL 18, AES-256-GCM field encryption, and an installable offline-capable PWA — backed by 99 passing tests, production configuration guards, k6 load benchmarks, and a Docker Compose reference deployment behind Caddy TLS.",
+    stack: [
+      ".NET 10",
+      "ASP.NET Core",
+      "C#",
+      "Entity Framework Core 10",
+      "PostgreSQL 18",
+      "MediatR",
+      "CQRS",
+      "FluentValidation",
+      "Gemini",
+      "Groq",
+      "Flutterwave",
+      "Brevo",
+      "Spitch STT/TTS",
+      "AES-256-GCM",
+      "Next.js 16",
+      "React 19",
+      "TanStack Query",
+      "Zod",
+      "Tailwind CSS 4",
+      "Docker",
+      "Caddy",
+      "xUnit",
+      "Playwright",
+    ],
+    demoUrl: "https://team-hack-forge.vercel.app",
+    backendUrl: "https://github.com/Oriolowo-Mustapha/Team-HackForge",
+    modules: [
+      {
+        title: "Responsible AI Reporting",
+        detail:
+          "Reports accept free text, explicit manual field counts, photos, and voice notes across five Nigerian languages. Every AI contribution is source-labelled against a deterministic rule baseline, farmer wording is preserved, and a farmer override can only raise urgency, never lower it.",
+      },
+      {
+        title: "Veterinary Coordination",
+        detail:
+          "Open or targeted vet requests with atomic acceptance, a database-enforced single active request per incident, farmer contacts hidden on open requests, and assigned-vet case access.",
+      },
+      {
+        title: "Consultation Payments",
+        detail:
+          "Server-generated fee quotes, idempotent Flutterwave payment initiation, server-side verification of status, amount, and currency, and a signature-verified webhook with independent transaction re-verification.",
+      },
+      {
+        title: "Treatment Plans and Follow-up",
+        detail:
+          "Vet-authored treatment plans with dated schedule items and step-completion tracking; completing a paid consultation requires a verified payment.",
+      },
+      {
+        title: "Security by Construction",
+        detail:
+          "Same-origin BFF with HttpOnly cookies and CSRF checks, JWT refresh-token rotation with reuse detection, AES-256-GCM encryption of payout account numbers, magic-byte upload validation, and configuration guards that refuse to boot with demo modes enabled.",
+      },
+      {
+        title: "Offline-Capable PWA",
+        detail:
+          "Installable service worker with owner-filtered on-device report drafts in IndexedDB, a public offline fallback page, and truthful storage and logout failure reporting.",
+      },
+      {
+        title: "Verification and Operations",
+        detail:
+          "99 passing tests including 57 integration tests against real PostgreSQL and 18 Playwright e2e flows, k6 benchmarks with zero unexpected errors at up to 50 virtual users, a scripted database restore drill, and a documented migration and rollback runbook.",
+      },
+    ],
+  },
+  {
     slug: "agroguardian-ai",
     title: "AgroGuardian AI",
     category: "AI · Agriculture",
@@ -28,7 +169,7 @@ export const projects = [
     description:
       "Enterprise-grade climate-smart agriculture platform with multi-modal AI diagnostics, hyper-local climate-risk modeling, autonomous carbon MRV, and bankable Resilience Scores.",
     longDescription:
-      "AgroGuardian AI is an enterprise-grade AgriTech backend platform engineered to bridge smallholder farming, multi-modal veterinary and agronomy intelligence, and the voluntary carbon-credit economy. It provides automated farm operations with instant visual diagnostics, climate-risk modeling conditioned on soil and irrigation, autonomous carbon measurement, reporting, and verification through EXIF-geofenced photographic proof, and a dynamic Resilience Score from 0–100. The backend uses Node.js, TypeScript, Express 5, MongoDB, Redis, and BullMQ.",
+      "AgroGuardian AI is an enterprise-grade AgriTech backend platform engineered to bridge smallholder farming, multi-modal veterinary and agronomy intelligence, and the voluntary carbon-credit economy. It provides automated farm operations with instant visual diagnostics, climate-risk modeling conditioned on soil and irrigation, autonomous carbon measurement, reporting, and verification through EXIF-geofenced photographic proof, and a dynamic Resilience Score from 0–100. The backend uses Node.js, TypeScript, Express 5, MongoDB, Redis, and BullMQ. At the G-SPARK Summit 1.0 hackathon at FUNAAB, Abeokuta, AgroGuardian AI took 2nd runner-up and the ₦200,000 prize.",
     stack: [
       "TypeScript",
       "Node.js",

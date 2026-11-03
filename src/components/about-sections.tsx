@@ -1,5 +1,6 @@
 import { Label, Leader } from "@/components/primitives";
-import { experience, skills as skillGroups } from "@/lib/site";
+import { HackathonResult, experience, hackathons, skills as skillGroups } from "@/lib/site";
+import Link from "next/link";
 
 /**
  * Technical-skills body. Rendered inside `/about`, below the biography.
@@ -21,7 +22,7 @@ export function Stack() {
   return (
     <section
       aria-labelledby="technical-skills-heading"
-      className="reveal reveal-delay-2 mt-16 border-t border-rule pt-10"
+      className="reveal reveal-delay-3 mt-16 border-t border-rule pt-10"
     >
       <h2 id="technical-skills-heading" className="label">
         Technical skills
@@ -49,6 +50,68 @@ export function Stack() {
           </div>
         ))}
       </div>
+    </section>
+  );
+}
+
+/**
+ * Hackathon results timeline. Rendered by `/about`, between the biography and
+ * the technical stack.
+ *
+ * Follows the same timeline grammar as `Experience` — dated left rail, rule,
+ * display heading, context line, prose — because a competition result is a
+ * dated fact too. The result is the signal-coloured word; the podium project
+ * links to its full project page.
+ */
+function HackathonEntry({ result }: { result: HackathonResult }) {
+  return (
+    <li
+      className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-10"
+    >
+      <div className="flex items-center gap-3 sm:w-40 sm:flex-col sm:items-start sm:gap-2">
+        <span
+          aria-hidden
+          className="size-1.5 shrink-0 rounded-full bg-signal"
+        />
+        <span className="label tabular-nums">{result.date}</span>
+      </div>
+
+      <div className="border-t border-rule pt-4 sm:border-0 sm:pt-0">
+        <h3 className="font-display text-2xl">
+          <Link href={`/projects/${result.projectSlug}`} className="link-underline">
+            {result.project}
+          </Link>
+        </h3>
+        <p className="mt-1.5 text-sm text-ink-muted">
+          <span className="text-signal">{result.result}</span> · {result.track} ·{" "}
+          {result.event} · <span className="text-ink">{result.location}</span>
+        </p>
+
+        <p className="mt-4 max-w-2xl text-ink-muted">{result.summary}</p>
+      </div>
+    </li>
+  );
+}
+
+/** Hackathon wins. Rendered by /about, which owns the page chrome. */
+export function Hackathons() {
+  return (
+    <section
+      aria-labelledby="hackathons-heading"
+      className="reveal reveal-delay-2 mt-16 border-t border-rule pt-10"
+    >
+      <h2 id="hackathons-heading" className="label">
+        Hackathons
+      </h2>
+
+      <ol className="mt-8 space-y-14">
+        {hackathons.map((result) => (
+          <HackathonEntry
+            key={`${result.event}-${result.project}`}
+            result={result}
+          />
+        ))}
+      </ol>
     </section>
   );
 }
