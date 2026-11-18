@@ -99,6 +99,32 @@ export const summary =
 
 export const experience = [
   {
+    role: "Full-Stack & Back End Engineer",
+    org: "T Twins Stitches",
+    kind: "Client · Contract",
+    location: "Lagos, Nigeria (Remote)",
+    start: "Sep 2026",
+    end: "Nov 2026",
+    current: false,
+    bullets: [
+      "Architected and shipped the production e-commerce and bespoke tailoring platform (www.ttwinsstitches.com and api.ttwinsstitches.com) using .NET 10 Clean Architecture, CQRS with MediatR, PostgreSQL, and a React 19 + TypeScript storefront.",
+      "Engineered HMAC-signed HttpOnly guest identity middleware with automatic cart and wishlist merging on login, atomic size-level stock reservation, and Paystack + bank-transfer checkout with HMAC-SHA512 webhook verification.",
+      "Built serializable-transaction fitting appointment scheduling, VAPID Web Push and background MailKit notifications for admin order/booking alerts, and revenue analytics dashboards.",
+    ],
+    stack: [
+      ".NET 10",
+      "ASP.NET Core",
+      "C#",
+      "PostgreSQL",
+      "EF Core",
+      "MediatR",
+      "React 19",
+      "TypeScript",
+      "Paystack",
+      "Cloudinary",
+    ],
+  },
+  {
     role: "Back End Developer",
     org: "Resumeefy",
     kind: "Contract",

@@ -16,17 +16,17 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f5f2ec",
+          background: "#f4efe6",
           padding: "72px",
           fontFamily: "serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 20, letterSpacing: 4, color: "#8a7a68" }}>
+        <div style={{ display: "flex", fontSize: 20, letterSpacing: 4, color: "#7a6e60" }}>
           {site.role.toUpperCase()} — {site.location.toUpperCase()}
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 92, lineHeight: 1.02, color: "#1c1a17" }}>
+          <div style={{ fontSize: 92, lineHeight: 1.02, color: "#141210" }}>
             Oriolowo
           </div>
           <div
@@ -34,17 +34,17 @@ export default function OpengraphImage() {
               display: "flex",
               fontSize: 92,
               lineHeight: 1.02,
-              color: "#1c1a17",
+              color: "#141210",
             }}
           >
             Mustapha
-            <span style={{ color: "#a8551a" }}>.</span>
+            <span style={{ color: "#b84a14" }}>.</span>
           </div>
           <div
             style={{
               fontSize: 30,
               marginTop: 32,
-              color: "#5a544a",
+              color: "#524b43",
               maxWidth: 780,
             }}
           >
@@ -56,10 +56,10 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #d5cfc2",
+            borderTop: "1px solid #d2cbc0",
             paddingTop: 24,
             fontSize: 20,
-            color: "#8a7a68",
+            color: "#7a6e60",
           }}
         >
           <span>aphabase.dev</span>

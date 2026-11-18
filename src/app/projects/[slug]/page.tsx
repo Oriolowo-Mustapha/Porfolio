@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 import { Label, Rule } from "@/components/primitives";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { getProject, projects } from "@/lib/projects";
 
 /** A section heading inside the brief: display-serif title with a hairline. */
@@ -81,9 +82,13 @@ export default async function ProjectPage({
 
         <header className="mt-8">
           <Label className="reveal reveal-delay-1 text-signal">{project.category}</Label>
-          <h1 className="font-display reveal reveal-delay-1 mt-4 text-[clamp(2.5rem,7vw,4.5rem)]">
-            {project.title}
-            <span className="text-signal">.</span>
+          <h1 className="font-display mt-4 text-[clamp(2.5rem,7vw,4.5rem)]">
+            <span className="line-mask">
+              <span className="line-rise">
+                {project.title}
+                <span className="text-signal">.</span>
+              </span>
+            </span>
           </h1>
           <p className="reveal reveal-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
             {project.description}
@@ -91,14 +96,14 @@ export default async function ProjectPage({
         </header>
 
         {project.image ? (
-          <div className="reveal reveal-delay-2 relative mt-12 aspect-16/7 w-full overflow-hidden rounded-sm border border-rule bg-paper-raised">
+          <div className="shutter-frame relative mt-12 aspect-16/7 w-full rounded-sm border border-rule bg-paper-raised">
             <Image
               src={project.image}
               alt={`${project.title} interface`}
               fill
               priority
               sizes="(min-width: 1200px) 1200px, 92vw"
-              className="object-cover object-top"
+              className="shutter-img object-cover object-top"
             />
           </div>
         ) : null}
@@ -132,17 +137,22 @@ export default async function ProjectPage({
 
         <div className="mt-14 grid gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
           <div>
-            <SubHeading>The brief</SubHeading>
-            <p className="mt-8 max-w-[68ch] text-lg leading-relaxed text-ink-muted">
-              {project.longDescription}
-            </p>
+            <ScrollReveal>
+              <SubHeading>The brief</SubHeading>
+              <p className="mt-8 max-w-[68ch] text-lg leading-relaxed text-ink-muted">
+                {project.longDescription}
+              </p>
+            </ScrollReveal>
 
-            <div className="mt-16">
-              <SubHeading>Capabilities</SubHeading>
+            <div className="scroll-settle mt-16">
+              <ScrollReveal>
+                <SubHeading>Capabilities</SubHeading>
+              </ScrollReveal>
               <dl className="mt-8 divide-y divide-rule border-y border-rule">
                 {project.modules.map((m, i) => (
-                  <div
+                  <ScrollReveal
                     key={m.title}
+                    delay={Math.min(i * 45, 180)}
                     className="grid gap-2 py-6 sm:grid-cols-[14rem_1fr] sm:gap-8"
                   >
                     <dt className="flex items-baseline gap-3">
@@ -152,20 +162,20 @@ export default async function ProjectPage({
                       <span className="font-display text-xl">{m.title}</span>
                     </dt>
                     <dd className="text-ink-muted">{m.detail}</dd>
-                  </div>
+                  </ScrollReveal>
                 ))}
               </dl>
             </div>
           </div>
 
           <aside>
-            <div className="lg:sticky lg:top-24">
+            <div className="lg:sticky lg:top-24 rounded-sm border border-rule bg-paper-sunken/55 p-6">
               <h2 className="label">Stack</h2>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {project.stack.map((s) => (
                   <li
                     key={s}
-                    className="rounded-sm border border-rule px-2.5 py-1.5 font-mono text-xs text-ink-muted"
+                    className="rounded-sm border border-rule bg-paper-raised px-2.5 py-1.5 font-mono text-xs text-ink-muted"
                   >
                     {s}
                   </li>

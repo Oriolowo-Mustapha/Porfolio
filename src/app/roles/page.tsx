@@ -7,11 +7,11 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Roles",
-  description: `Professional roles held by ${site.name}, from backend engineering at HNG Tech to contract work on the Resumeefy Jobs platform.`,
+  description: `Professional roles held by ${site.name}, from client engineering for T Twins Stitches to backend work at Resumeefy and HNG Tech.`,
   alternates: { canonical: "/roles" },
   openGraph: {
     title: `Roles — ${site.name}`,
-    description: `Professional roles and experience held by ${site.name}.`,
+    description: `Professional roles and client experience held by ${site.name}.`,
     url: "/roles",
   },
 };

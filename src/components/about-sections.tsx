@@ -1,6 +1,8 @@
-import { Label, Leader } from "@/components/primitives";
-import { HackathonResult, experience, hackathons, skills as skillGroups } from "@/lib/site";
 import Link from "next/link";
+
+import { Label, Leader } from "@/components/primitives";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { HackathonResult, experience, hackathons, skills as skillGroups } from "@/lib/site";
 
 /**
  * Technical-skills body. Rendered inside `/about`, below the biography.
@@ -22,15 +24,21 @@ export function Stack() {
   return (
     <section
       aria-labelledby="technical-skills-heading"
-      className="reveal reveal-delay-3 mt-16 border-t border-rule pt-10"
+      className="mt-16 border-t border-rule pt-10"
     >
-      <h2 id="technical-skills-heading" className="label">
-        Technical skills
-      </h2>
+      <ScrollReveal>
+        <h2 id="technical-skills-heading" className="label">
+          Technical skills
+        </h2>
+      </ScrollReveal>
 
       <div className="mt-8 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-        {skillGroups.map((group) => (
-          <div key={group.label} className="min-w-0">
+        {skillGroups.map((group, i) => (
+          <ScrollReveal
+            key={group.label}
+            delay={Math.min((i % 2) * 60, 120)}
+            className="min-w-0"
+          >
             <h3 className="label">{group.label}</h3>
             <ul className="mt-4 space-y-2.5">
               {group.items.map((item) => (
@@ -47,7 +55,7 @@ export function Stack() {
                 </li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
         ))}
       </div>
     </section>
@@ -63,9 +71,17 @@ export function Stack() {
  * dated fact too. The result is the signal-coloured word; the podium project
  * links to its full project page.
  */
-function HackathonEntry({ result }: { result: HackathonResult }) {
+function HackathonEntry({
+  result,
+  delay = 0,
+}: {
+  result: HackathonResult;
+  delay?: number;
+}) {
   return (
-    <li
+    <ScrollReveal
+      as="li"
+      delay={delay}
       className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-10"
     >
       <div className="flex items-center gap-3 sm:w-40 sm:flex-col sm:items-start sm:gap-2">
@@ -89,7 +105,7 @@ function HackathonEntry({ result }: { result: HackathonResult }) {
 
         <p className="mt-4 max-w-2xl text-ink-muted">{result.summary}</p>
       </div>
-    </li>
+    </ScrollReveal>
   );
 }
 
@@ -98,17 +114,20 @@ export function Hackathons() {
   return (
     <section
       aria-labelledby="hackathons-heading"
-      className="reveal reveal-delay-2 mt-16 border-t border-rule pt-10"
+      className="mt-16 border-t border-rule pt-10"
     >
-      <h2 id="hackathons-heading" className="label">
-        Hackathons
-      </h2>
+      <ScrollReveal>
+        <h2 id="hackathons-heading" className="label">
+          Hackathons
+        </h2>
+      </ScrollReveal>
 
       <ol className="mt-8 space-y-14">
-        {hackathons.map((result) => (
+        {hackathons.map((result, i) => (
           <HackathonEntry
             key={`${result.event}-${result.project}`}
             result={result}
+            delay={Math.min(i * 60, 180)}
           />
         ))}
       </ol>
@@ -127,9 +146,11 @@ export function Hackathons() {
 function Timeline() {
   return (
     <ol className="mt-8 space-y-14">
-      {experience.map((job) => (
-        <li
+      {experience.map((job, i) => (
+        <ScrollReveal
+          as="li"
           key={`${job.org}-${job.start}`}
+          delay={Math.min(i * 60, 180)}
           className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-10"
         >
           <div className="flex items-center gap-3 sm:w-40 sm:flex-col sm:items-start sm:gap-2">
@@ -172,7 +193,7 @@ function Timeline() {
               ))}
             </ul>
           </div>
-        </li>
+        </ScrollReveal>
       ))}
     </ol>
   );
@@ -181,10 +202,12 @@ function Timeline() {
 /** Experience timeline. Rendered by /roles, which owns the page chrome. */
 export function Experience() {
   return (
-    <section aria-labelledby="roles-heading" className="reveal">
-      <h2 id="roles-heading" className="label">
-        Positions
-      </h2>
+    <section aria-labelledby="roles-heading">
+      <ScrollReveal>
+        <h2 id="roles-heading" className="label">
+          Positions
+        </h2>
+      </ScrollReveal>
       <Timeline />
     </section>
   );
@@ -197,20 +220,26 @@ export function Experience() {
  */
 export function RolesSection() {
   return (
-    <section id="roles" aria-labelledby="roles-section-heading" className="border-b border-rule">
+    <section
+      id="roles"
+      aria-labelledby="roles-section-heading"
+      className="border-b border-rule bg-paper-sunken/60"
+    >
       <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
-        <div className="reveal flex items-baseline gap-4">
+        <ScrollReveal className="flex items-baseline gap-4">
           <Label className="text-signal tabular-nums">04</Label>
           <h2 id="roles-section-heading" className="font-display text-3xl sm:text-4xl">
             Roles
           </h2>
           <div aria-hidden className="mb-1.5 h-px flex-1 bg-rule" />
-        </div>
+        </ScrollReveal>
 
-        <p className="reveal reveal-delay-1 mt-6 max-w-xl text-ink-muted">
-          Three years building production backends — from REST APIs and
-          authentication to AI pipelines that had to hold up under real traffic.
-        </p>
+        <ScrollReveal delay={60}>
+          <p className="mt-6 max-w-xl text-ink-muted">
+            Three years building production backends — from REST APIs and
+            authentication to AI pipelines that had to hold up under real traffic.
+          </p>
+        </ScrollReveal>
 
         <Timeline />
       </div>

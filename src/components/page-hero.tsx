@@ -18,16 +18,20 @@ export function PageHero({
   lede: string;
 }) {
   return (
-    <header className="border-b border-rule">
+    <header className="border-b border-rule bg-paper-sunken/55">
       <div className="mx-auto max-w-[1200px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 sm:pb-16">
         <div className="reveal flex items-baseline gap-4">
           <Label className="text-signal tabular-nums">{numeral}</Label>
           <Label>{eyebrow}</Label>
         </div>
 
-        <h1 className="font-display reveal reveal-delay-1 mt-5 text-[clamp(2.75rem,8vw,5rem)]">
-          {title}
-          <span className="text-signal">.</span>
+        <h1 className="font-display mt-5 text-[clamp(2.75rem,8vw,5rem)]">
+          <span className="line-mask">
+            <span className="line-rise">
+              {title}
+              <span className="text-signal">.</span>
+            </span>
+          </span>
         </h1>
 
         <Rule className="reveal reveal-delay-2 mt-8 max-w-md" />

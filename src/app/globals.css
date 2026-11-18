@@ -45,12 +45,15 @@
      print, not app. near-zero radius, hairline rules, no shadows. */
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-paper-tint: var(--paper-tint);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-ink-faint: var(--ink-faint);
   --color-rule: var(--rule);
   --color-rule-strong: var(--rule-strong);
   --color-signal: var(--signal);
+  --color-signal-deep: var(--signal-deep);
   --color-signal-soft: var(--signal-soft);
   --color-dock: var(--dock);
   --color-dock-border: var(--dock-border);
@@ -65,51 +68,157 @@
   --radius-3xl: 6px;
   --radius-4xl: 8px;
 
-  /* Motion — Emil Kowalski: strong custom curves, never ease-in. */
-  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
+  /* Motion — Emil Kowalski & editorial gallery curves, never ease-in for arrivals. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-expo: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root {
-  /* Warm off-white. Never #fff — pure white reads as a screen, not a sheet. */
-  --paper: oklch(0.968 0.005 85);
-  --paper-raised: oklch(0.985 0.004 85);
+  color-scheme: light dark;
 
-  /* Ink, warmed off pure black. */
-  --ink: oklch(0.205 0.008 70);
-  --ink-muted: oklch(0.485 0.008 70);
-  /* Labels and secondary copy. 0.54 is the lightness that clears WCAG AA
-     (4.62:1 on paper, 4.85:1 on raised). The obvious 0.62 sits at 3.32:1 and
-     fails — measured, not guessed. */
-  --ink-faint: oklch(0.54 0.008 70);
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 
-  /* Hairlines. `--rule` is decorative structure and is exempt from WCAG
-     1.4.11; `--rule-strong` marks boundaries whose absence would lose
-     meaning (focus rings, the active nav item), so it must clear 3:1.
-     0.62 measures 3.32:1 on paper and 3.49:1 on raised. */
-  --rule: oklch(0.885 0.008 80);
-  --rule-strong: oklch(0.62 0.01 75);
+  /* Light palette — Warm archival cotton paper + tonal chapter steps. */
+  --paper-light: oklch(0.966 0.008 82);
+  --paper-raised-light: oklch(0.986 0.005 82);
+  --paper-sunken-light: oklch(0.944 0.012 78);
+  --paper-tint-light: oklch(0.954 0.018 58);
+  --ink-light: oklch(0.165 0.012 65);
+  --ink-muted-light: oklch(0.42 0.012 68);
+  --ink-faint-light: oklch(0.51 0.012 68);
+  --rule-light: oklch(0.865 0.012 76);
+  --rule-strong-light: oklch(0.58 0.015 68);
+  --signal-light: oklch(0.49 0.165 38);
+  --signal-deep-light: oklch(0.41 0.15 36);
+  --signal-soft-light: oklch(0.925 0.038 52);
+  --dock-light: oklch(0.992 0.005 82);
+  --dock-border-light: oklch(0.865 0.032 48);
+  --dock-active-light: oklch(0.845 0.062 46);
+  --secondary-light: oklch(0.945 0.006 85);
+  --destructive-light: oklch(0.5 0.17 27);
 
-  /* The one saturated color. Burnt ochre, used only for signal. */
-  --signal: oklch(0.47 0.13 45);
-  --signal-soft: oklch(0.93 0.03 55);
+  /* Dark palette — Warm carbon / obsidian folio. */
+  --paper-dark: oklch(0.165 0.008 68);
+  --paper-raised-dark: oklch(0.21 0.01 68);
+  --paper-sunken-dark: oklch(0.138 0.007 65);
+  --paper-tint-dark: oklch(0.22 0.025 48);
+  --ink-dark: oklch(0.935 0.008 82);
+  --ink-muted-dark: oklch(0.73 0.01 78);
+  --ink-faint-dark: oklch(0.62 0.01 75);
+  --rule-dark: oklch(0.265 0.01 68);
+  --rule-strong-dark: oklch(0.52 0.015 68);
+  --signal-dark: oklch(0.70 0.155 45);
+  --signal-deep-dark: oklch(0.76 0.145 48);
+  --signal-soft-dark: oklch(0.26 0.055 44);
+  --dock-dark: oklch(0.205 0.01 68);
+  --dock-border-dark: oklch(0.31 0.03 48);
+  --dock-active-dark: oklch(0.29 0.055 46);
+  --secondary-dark: oklch(0.22 0.008 68);
+  --destructive-dark: oklch(0.68 0.18 27);
 
-  /* Navigation dock — the one object on the page allowed to float.
-     It is a physical card resting on the sheet, so it needs a real shadow
-     and full rounding where the rest of the design uses hairlines and 2px
-     radii. Both the hairline and the shadow are tinted with the ochre
-     `--signal` family rather than neutral grey, so the pill reads as part of
-     this palette instead of a borrowed grey control sitting on warm paper.
-     The shadow stays ink-warm and low: enough to lift the card, not enough to
-     read as a dark halo boxing it in. */
-  --dock: oklch(0.998 0.002 85);
-  --dock-border: oklch(0.885 0.028 50);
-  --dock-active: oklch(0.855 0.055 50);
+  /* Default fallback assignment (light) */
+  --paper: var(--paper-light);
+  --paper-raised: var(--paper-raised-light);
+  --paper-sunken: var(--paper-sunken-light);
+  --paper-tint: var(--paper-tint-light);
+  --ink: var(--ink-light);
+  --ink-muted: var(--ink-muted-light);
+  --ink-faint: var(--ink-faint-light);
+  --rule: var(--rule-light);
+  --rule-strong: var(--rule-strong-light);
+  --signal: var(--signal-light);
+  --signal-deep: var(--signal-deep-light);
+  --signal-soft: var(--signal-soft-light);
+  --dock: var(--dock-light);
+  --dock-border: var(--dock-border-light);
+  --dock-active: var(--dock-active-light);
+  --secondary: var(--secondary-light);
+  --destructive: var(--destructive-light);
   --dock-shadow:
-    0 1px 2px oklch(0.47 0.13 45 / 0.05),
-    0 6px 16px oklch(0.47 0.13 45 / 0.07),
-    0 14px 32px oklch(0.47 0.13 45 / 0.05);
+    0 1px 2px oklch(0.49 0.165 38 / 0.06),
+    0 6px 16px oklch(0.49 0.165 38 / 0.08),
+    0 14px 32px oklch(0.49 0.165 38 / 0.06);
+
+  @media (prefers-color-scheme: dark) {
+    &:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --paper: var(--paper-dark);
+      --paper-raised: var(--paper-raised-dark);
+      --paper-sunken: var(--paper-sunken-dark);
+      --paper-tint: var(--paper-tint-dark);
+      --ink: var(--ink-dark);
+      --ink-muted: var(--ink-muted-dark);
+      --ink-faint: var(--ink-faint-dark);
+      --rule: var(--rule-dark);
+      --rule-strong: var(--rule-strong-dark);
+      --signal: var(--signal-dark);
+      --signal-deep: var(--signal-deep-dark);
+      --signal-soft: var(--signal-soft-dark);
+      --dock: var(--dock-dark);
+      --dock-border: var(--dock-border-dark);
+      --dock-active: var(--dock-active-dark);
+      --secondary: var(--secondary-dark);
+      --destructive: var(--destructive-dark);
+      --dock-shadow:
+        0 2px 4px oklch(0 0 0 / 0.35),
+        0 8px 20px oklch(0 0 0 / 0.45),
+        0 16px 36px oklch(0 0 0 / 0.35);
+    }
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --paper: var(--paper-dark);
+    --paper-raised: var(--paper-raised-dark);
+    --paper-sunken: var(--paper-sunken-dark);
+    --paper-tint: var(--paper-tint-dark);
+    --ink: var(--ink-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --ink-faint: var(--ink-faint-dark);
+    --rule: var(--rule-dark);
+    --rule-strong: var(--rule-strong-dark);
+    --signal: var(--signal-dark);
+    --signal-deep: var(--signal-deep-dark);
+    --signal-soft: var(--signal-soft-dark);
+    --dock: var(--dock-dark);
+    --dock-border: var(--dock-border-dark);
+    --dock-active: var(--dock-active-dark);
+    --secondary: var(--secondary-dark);
+    --destructive: var(--destructive-dark);
+    --dock-shadow:
+      0 2px 4px oklch(0 0 0 / 0.35),
+      0 8px 20px oklch(0 0 0 / 0.45),
+      0 16px 36px oklch(0 0 0 / 0.35);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --paper: light-dark(var(--paper-light), var(--paper-dark));
+    --paper-raised: light-dark(var(--paper-raised-light), var(--paper-raised-dark));
+    --paper-sunken: light-dark(var(--paper-sunken-light), var(--paper-sunken-dark));
+    --paper-tint: light-dark(var(--paper-tint-light), var(--paper-tint-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --ink-faint: light-dark(var(--ink-faint-light), var(--ink-faint-dark));
+    --rule: light-dark(var(--rule-light), var(--rule-dark));
+    --rule-strong: light-dark(var(--rule-strong-light), var(--rule-strong-dark));
+    --signal: light-dark(var(--signal-light), var(--signal-dark));
+    --signal-deep: light-dark(var(--signal-deep-light), var(--signal-deep-dark));
+    --signal-soft: light-dark(var(--signal-soft-light), var(--signal-soft-dark));
+    --dock: light-dark(var(--dock-light), var(--dock-dark));
+    --dock-border: light-dark(var(--dock-border-light), var(--dock-border-dark));
+    --dock-active: light-dark(var(--dock-active-light), var(--dock-active-dark));
+    --secondary: light-dark(var(--secondary-light), var(--secondary-dark));
+    --destructive: light-dark(var(--destructive-light), var(--destructive-dark));
+  }
+
+  accent-color: var(--signal);
+  scrollbar-color: var(--rule-strong) var(--paper);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -119,13 +228,11 @@
   --popover-foreground: var(--ink);
   --primary: var(--ink);
   --primary-foreground: var(--paper);
-  --secondary: oklch(0.945 0.006 85);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.945 0.006 85);
+  --muted: var(--secondary);
   --muted-foreground: var(--ink-muted);
   --accent: var(--signal-soft);
   --accent-foreground: var(--signal);
-  --destructive: oklch(0.5 0.17 27);
   --border: var(--rule);
   /* Input borders are load-bearing UI: without them the field boundary is
      lost, so they take the 3:1 token rather than the decorative hairline. */
@@ -190,24 +297,23 @@
     outline-offset: 2px;
   }
 
-  /* Scrollbar: a thin ink rule on paper. */
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--paper);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--rule-strong);
-    border: 3px solid var(--paper);
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--ink-faint);
-  }
-  html {
-    scrollbar-color: var(--rule-strong) var(--paper);
+  /* Scrollbar: fallback for browsers without standard `scrollbar-color`. */
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--paper);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--rule-strong);
+      border: 3px solid var(--paper);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-faint);
+    }
   }
 }
 
@@ -236,39 +342,153 @@
   .pressable {
     transition: transform 160ms var(--ease-out-expo);
   }
-  .pressable:active {
-    transform: scale(0.97);
+  @media (prefers-reduced-motion: no-preference) {
+    .pressable:active {
+      transform: scale(0.97);
+    }
   }
 
   /* Entrance. CSS-only, off the main thread, no hydration flash.
-     Starts at 0.95 scale + partial opacity — never from nothing. UI motion
-     stays at or under 300ms; delays are short staggers, not pauses. */
+     Starts at 0.97 scale + subtle offset — never from nothing. */
   .reveal {
     opacity: 1;
     transform: none;
     clip-path: inset(0 0 0 0);
-    transition:
-      opacity 300ms var(--ease-out-expo),
-      transform 300ms var(--ease-out-expo),
-      clip-path 300ms var(--ease-in-out-expo);
   }
-  .reveal-delay-1 {
-    transition-delay: 40ms;
-  }
-  .reveal-delay-2 {
-    transition-delay: 80ms;
-  }
-  .reveal-delay-3 {
-    transition-delay: 120ms;
-  }
-  .reveal-delay-4 {
-    transition-delay: 160ms;
-  }
-  @starting-style {
+  @media (prefers-reduced-motion: no-preference) {
     .reveal {
+      transition:
+        opacity 520ms var(--ease-out-expo),
+        transform 520ms var(--ease-out-expo),
+        clip-path 520ms var(--ease-in-out-expo);
+    }
+    .reveal-delay-1 {
+      transition-delay: 45ms;
+    }
+    .reveal-delay-2 {
+      transition-delay: 90ms;
+    }
+    .reveal-delay-3 {
+      transition-delay: 135ms;
+    }
+    .reveal-delay-4 {
+      transition-delay: 180ms;
+    }
+    @starting-style {
+      .reveal {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+        clip-path: inset(0 0 100% 0);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      transition: opacity 200ms linear;
+    }
+  }
+
+  /* Masked baseline line-rise for display headlines. */
+  .line-mask {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+  .line-rise {
+    display: block;
+  }
+
+  /* Shutter + scale-settle entrance for portrait and project hero frames. */
+  .shutter-frame {
+    overflow: clip;
+  }
+
+  /* Rolling digit column strip for hero KPI figures. */
+  .stat-col {
+    display: inline-block;
+    height: 1em;
+    overflow: clip;
+    line-height: 1;
+  }
+  .stat-strip {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    transform: translateY(calc(var(--digit, 0) * -1em));
+  }
+  .stat-strip > span {
+    display: block;
+    height: 1em;
+    line-height: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .line-rise {
+      transform: translateY(0);
+      transition: transform 720ms var(--ease-out-expo);
+      transition-delay: var(--line-delay, 0ms);
+    }
+    .shutter-frame {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 850ms var(--ease-in-out-expo) 80ms;
+    }
+    .shutter-img {
+      transform: scale(1);
+      transition: transform 1100ms var(--ease-soft) 80ms;
+    }
+    .stat-strip {
+      transition: transform 900ms var(--ease-out-expo) var(--col-delay, 0ms);
+    }
+    @starting-style {
+      .line-rise {
+        transform: translateY(108%);
+      }
+      .shutter-frame {
+        clip-path: inset(0 0 100% 0);
+      }
+      .shutter-img {
+        transform: scale(1.09);
+      }
+      .stat-strip {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  /* Scroll-triggered reveals for below-the-fold sections and list rows.
+     SSR renders visible ("idle"); client JS switches off-screen items to
+     "pending" and settles them once to "visible". */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scroll-reveal="pending"] {
       opacity: 0;
-      transform: translateY(8px) scale(0.97);
-      clip-path: inset(0 0 100% 0);
+      transform: translateY(22px);
+    }
+    [data-scroll-reveal="visible"] {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 650ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+        transform 650ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+    }
+  }
+
+  /* Progressive-enhancement CSS View Timeline scroll settle. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes subtle-parallax-settle {
+        from {
+          transform: translateY(10px) scale(0.985);
+        }
+        to {
+          transform: translateY(0) scale(1);
+        }
+      }
+      .scroll-settle {
+        animation: subtle-parallax-settle auto linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 85%;
+      }
     }
   }
 
@@ -280,8 +500,19 @@
       background-color 200ms var(--ease-out-expo),
       border-color 200ms var(--ease-out-expo);
   }
-  .lift:active {
-    transform: translateY(0) scale(0.98);
+  @media (prefers-reduced-motion: no-preference) {
+    .lift:active {
+      transform: translateY(0) scale(0.98);
+    }
+  }
+
+  /* Project list rows support smooth opacity transitions for sibling dimming. */
+  .project-row {
+    transition:
+      opacity 220ms var(--ease-out-quint),
+      transform 220ms var(--ease-out-expo),
+      background-color 200ms var(--ease-out-expo),
+      border-color 200ms var(--ease-out-expo);
   }
 
   /* Icon buttons for social logos. One resting state, one hover state, one
@@ -306,47 +537,42 @@
     width: 1.125rem;
     height: 1.125rem;
   }
-  .icon-button:active {
-    transform: translateY(0) scale(0.94);
+  @media (prefers-reduced-motion: no-preference) {
+    .icon-button:active {
+      transform: translateY(0) scale(0.94);
+    }
   }
   .icon-button:focus-visible {
     border-color: var(--ink);
     color: var(--ink);
   }
-  /* Nav pill entrance. Same @starting-style treatment as .reveal, and for the
-     same reason it must stay CSS-only: driving the pill's entrance from
-     JavaScript meant painting `opacity: 0` into the SSR HTML, which then
-     failed to match for anyone whose OS has reduced motion enabled (the hook
-     reports false on the server, true on the client). The pill is the one
-     element present on every route, so that mismatch was on every page. */
+
+  /* Nav pill entrance. CSS-only via @starting-style inside no-preference so
+     reduced-motion users never hit an SSR mismatch or stalled opacity: 0. */
   .pill-enter {
     opacity: 1;
     transform: none;
-    transition:
-      opacity 420ms var(--ease-out-expo),
-      transform 420ms var(--ease-out-expo);
   }
-  @starting-style {
+  @media (prefers-reduced-motion: no-preference) {
     .pill-enter {
-      opacity: 0;
-      transform: translateY(8px) scale(0.96);
+      transition:
+        opacity 420ms var(--ease-out-expo),
+        transform 420ms var(--ease-out-expo);
+    }
+    @starting-style {
+      .pill-enter {
+        opacity: 0;
+        transform: translateY(8px) scale(0.96);
+      }
     }
   }
+
   @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      transition: opacity 200ms linear;
-      transform: none;
-      clip-path: none;
-    }
-    .reveal-delay-1,
-    .reveal-delay-2,
-    .reveal-delay-3,
-    .reveal-delay-4 {
-      transition-delay: 0ms;
-    }
     .lift,
-    .icon-button {
+    .icon-button,
+    .project-row {
       transition:
+        opacity 180ms linear,
         color 160ms linear,
         border-color 160ms linear,
         background-color 160ms linear;
@@ -356,13 +582,33 @@
       transition: opacity 200ms linear;
       transform: none;
     }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+  }
+
+  /* CSS-driven theme toggle prompt visibility so SSR matches any initial
+     system or persisted preference with zero hydration flash. */
+  .theme-toggle-light-prompt {
+    display: none;
+  }
+  .theme-toggle-dark-prompt {
+    display: inline-flex;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+      .theme-toggle-dark-prompt {
+      display: none;
     }
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+      .theme-toggle-light-prompt {
+      display: inline-flex;
+    }
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"])
+    .theme-toggle-dark-prompt {
+    display: none;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="dark"])
+    .theme-toggle-light-prompt {
+    display: inline-flex;
   }
 
   /* Hover must be gated: touch fires :hover on tap and leaves it stuck. */
@@ -370,21 +616,38 @@
     .lift:hover {
       transform: translateY(-2px);
     }
+    @media (prefers-reduced-motion: reduce) {
+      .lift:hover {
+        transform: none;
+      }
+    }
     .icon-button:hover {
       transform: translateY(-1px);
       border-color: var(--ink);
       background-color: var(--paper-raised);
       color: var(--ink);
     }
+    @media (prefers-reduced-motion: reduce) {
+      .icon-button:hover {
+        transform: none;
+      }
+    }
     .link-underline {
       background-image: linear-gradient(var(--signal), var(--signal));
       background-size: 0% 1px;
-      background-position: 0 100%;
+      background-position: 100% 100%;
       background-repeat: no-repeat;
-      transition: background-size 240ms var(--ease-out-expo);
+      transition:
+        background-size 260ms var(--ease-out-quint),
+        color 180ms ease;
     }
     .link-underline:hover {
       background-size: 100% 1px;
+      background-position: 0% 100%;
+    }
+    .project-list:has(.project-row:hover, .project-row:focus-visible)
+      .project-row:not(:hover, :focus-visible) {
+      opacity: 0.52;
     }
   }
 }

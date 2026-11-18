@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { BottomNavBar } from "@/components/ui/bottom-nav-bar";
 
 /**
@@ -53,7 +54,9 @@ export function SiteHeader() {
           <BottomNavBar variant="labels" />
         </div>
 
-        <span aria-hidden />
+        <div className="col-start-3 justify-self-end">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

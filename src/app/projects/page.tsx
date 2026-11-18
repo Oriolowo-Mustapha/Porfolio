@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <div className="border-b border-rule">
+      <div className="border-b border-rule bg-paper-sunken/55">
         <div className="mx-auto max-w-[1200px] px-5 pt-12 pb-16 sm:px-8">
           <Link
             href="/"
@@ -32,8 +32,12 @@ export default function ProjectsPage() {
             />
             Index
           </Link>
-          <h1 className="font-display reveal reveal-delay-1 mt-6 text-[clamp(2.5rem,7vw,4.5rem)]">
-            Projects<span className="text-signal">.</span>
+          <h1 className="font-display mt-6 text-[clamp(2.5rem,7vw,4.5rem)]">
+            <span className="line-mask">
+              <span className="line-rise">
+                Projects<span className="text-signal">.</span>
+              </span>
+            </span>
           </h1>
           <p className="reveal reveal-delay-2 mt-5 max-w-xl text-ink-muted">
             {projects.length} builds, indexed. Each entry opens a full brief —

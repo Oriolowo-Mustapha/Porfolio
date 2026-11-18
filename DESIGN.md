@@ -14,16 +14,24 @@ refinement of it. The old bento grid, fullscreen overlay, and glass icons are go
 
 ## Tokens
 
-| Role | Value | Note |
-|---|---|---|
-| Paper | `oklch(0.968 0.005 85)` | warm off-white, never `#fff` |
-| Paper raised | `oklch(0.985 0.004 85)` | inputs, popovers |
-| Ink | `oklch(0.205 0.008 70)` | warmed off pure black |
-| Ink muted | `oklch(0.485 0.008 70)` | body copy, ≥7:1 on paper |
-| Ink faint | `oklch(0.62 0.008 70)` | labels only, never body |
-| Rule | `oklch(0.885 0.008 80)` | hairlines |
-| Rule strong | `oklch(0.78 0.01 75)` | input borders |
-| Signal | `oklch(0.47 0.13 45)` | burnt ochre — links, folio, hover |
+The palette pairs warm archival cotton paper in light mode with warm carbon obsidian in dark mode (`color-scheme: light dark` + `light-dark()` tokens, backed by `<meta name="color-scheme">` and a FOUC-prevention inline `<head>` script):
+
+| Role | Light | Dark | Note |
+|---|---|---|---|
+| Paper | `oklch(0.966 0.008 82)` | `oklch(0.165 0.008 68)` | primary sheet ground, never pure `#fff` or `#000` |
+| Paper raised | `oklch(0.986 0.005 82)` | `oklch(0.21 0.01 68)` | inputs, popovers, hover surfaces |
+| Paper sunken | `oklch(0.944 0.012 78)` | `oklch(0.138 0.007 65)` | tonal chapter bands, headers, colophon footer |
+| Paper tint | `oklch(0.954 0.018 58)` | `oklch(0.22 0.025 48)` | warm signal-adjacent surface accent |
+| Ink | `oklch(0.165 0.012 65)` | `oklch(0.935 0.008 82)` | deep editorial press ink / warm bone ink |
+| Ink muted | `oklch(0.42 0.012 68)` | `oklch(0.73 0.01 78)` | body copy, high contrast on paper and sunken chapters |
+| Ink faint | `oklch(0.51 0.012 68)` | `oklch(0.62 0.01 75)` | labels only, clears WCAG AA on paper and sunken |
+| Rule | `oklch(0.865 0.012 76)` | `oklch(0.265 0.01 68)` | hairlines |
+| Rule strong | `oklch(0.58 0.015 68)` | `oklch(0.52 0.015 68)` | load-bearing focus rings & input borders |
+| Signal | `oklch(0.49 0.165 38)` | `oklch(0.70 0.155 45)` | editorial vermilion-ochre — links, folio, hover |
+| Signal deep | `oklch(0.41 0.15 36)` | `oklch(0.76 0.145 48)` | pressed/deep accent register |
+| Signal soft | `oklch(0.925 0.038 52)` | `oklch(0.26 0.055 44)` | selection & soft tint |
+
+`<ThemeToggle />` sits in the right track of `SiteHeader`, updating `<meta name="color-scheme">` and removing the `localStorage` override when returning to the system preference.
 
 Radius: **2–4px**. Paper has no rounded corners. Shadows: **none**.
 Spacing scale: 4 / 8 / 12 / 16 / 24 / 32.
@@ -54,12 +62,12 @@ way.
 
 ## Motion
 
-- UI animations **< 300ms**. Enter: `--ease-out-expo`. Never `ease-in`.
-- Entrance via `@starting-style` + `clip-path` — CSS, off the main thread, no
-  `useEffect`+mounted, no hydration flash.
+- Interactive UI animations **< 300ms**; editorial entrances (masked baseline line-rises, shutter image openings, rolling hero digits, and scroll reveals) run **520–1100ms** using `--ease-out-expo` (`cubic-bezier(0.16, 1, 0.3, 1)`), `--ease-out-quint`, `--ease-in-out-expo`, and `--ease-soft`. Never `ease-in` for arrivals.
+- Above-the-fold load entrances (`.reveal`, `.line-mask`/`.line-rise`, `.shutter-frame`/`.shutter-img`, `<AnimatedStat>`) run via `@starting-style` + `clip-path`/`transform` — CSS-first, off the main thread, zero hydration flash.
+- Below-the-fold sections and list rows use `<ScrollReveal>` (`IntersectionObserver`, animating once on entry without hiding SSR or above-the-fold content), complemented by progressive-enhancement CSS View Timelines (`.scroll-settle` gated behind `@supports ((animation-timeline: view()) and (animation-range: entry))`).
 - Press: `scale(0.97)`, 160ms.
-- Hover gated behind `@media (hover: hover) and (pointer: fine)`.
-- `prefers-reduced-motion` drops all transform and clip motion, keeps opacity.
+- Hover gated behind `@media (hover: hover) and (pointer: fine)`: directional `.link-underline` sweep, left signal accent bar and sibling row dimming on `.project-list`, and desktop thumbnail preview settle.
+- Reduced motion is handled per rule (`@media (prefers-reduced-motion: no-preference)` opt-ins and `@media (prefers-reduced-motion: reduce)` fallbacks without any global `0.01ms` override), dropping spatial travel and clip motion while preserving color/border transitions.
 
 ## Anti-patterns — banned
 
@@ -67,7 +75,7 @@ way.
   default AI-UI accent, and the previous site already leaned on it)
 - Shadows on cards · glassmorphism · bento card grids
 - Rounded corners beyond 4px
-- `transition: all` · animations over 300ms · `scale(0)` entrances
+- `transition: all` · UI feedback animations over 300ms · `scale(0)` entrances · global `0.01ms` reduced-motion overrides
 - Font Awesome / Devicon CDN `<i>` elements (replaced by `lucide-react`)
 - Saturated third-party brand colour. The marks are monochrome and take
   `currentColor`, so they sit at `ink-muted` beside the name. A wall of React
@@ -121,9 +129,9 @@ neutral grey:
 
 | Token | Was | Now |
 |---|---|---|
-| `--dock-border` | `oklch(0.91 0.006 80)` neutral | `oklch(0.885 0.028 50)` warm |
-| `--dock-active` | `oklch(0.928 0.004 80)` neutral | `oklch(0.855 0.055 50)` warm |
-| `--dock-shadow` | ink at 4/6/5% | ochre at 5/7/5% |
+| `--dock-border` | `oklch(0.91 0.006 80)` neutral | `oklch(0.865 0.032 48)` warm |
+| `--dock-active` | `oklch(0.928 0.004 80)` neutral | `oklch(0.845 0.062 46)` warm |
+| `--dock-shadow` | ink at 4/6/5% | vermilion-ochre at 6/8/6% |
 
 A grey-bordered control on warm paper reads as borrowed chrome from another
 product. Carrying the brown through the hairline, the active fill and the shadow
@@ -196,7 +204,7 @@ back/forward navigation or a direct URL load.
 
 | Route | Contents |
 |---|---|
-| `/` | Hero with rotating role titles, circular portrait, the role timeline, and the three headline projects |
+| `/` | Hero with rotating role titles, enlarged circular portrait, the role timeline, and the four headline projects |
 | `/about` | Biography, then the ten-group technical-skills taxonomy |
 | `/roles` | The role timeline, then the full project index |
 | `/say-hello` | Contact channels and the message form |
@@ -213,8 +221,8 @@ Only the framing differs, so the row markup lives in one place. Nesting the band
 inside `/roles` would have doubled the gutters and pulled a "05" numeral from a
 different sequence into a page numbered 01.
 
-`/roles` lists all seven projects and shows no "all projects" link — there is
-nothing left to link to. Home still shows three and links to `/projects`.
+`/roles` lists all twelve projects and shows no "all projects" link — there is
+nothing left to link to. Home shows four featured builds and links to `/projects`.
 
 `/skills` used to hold the stack on its own. It was folded into `/roles` when
 the roles page was the only place the stack lived, and has since moved again to
@@ -275,11 +283,12 @@ The hero cycles four role titles on a 4.2s interval. Each swap is a roll, not a
 crossfade: the outgoing title exits upward with a slight blur while its
 successor follows 100ms later from below the fold, so the two read as one
 continuous roll. Both legs run at the 300ms house duration; only the hold
-between titles is long. The full list is also rendered once for assistive
-tech with the animated copy `aria-hidden`, so assistive tech is not handed a
-different job title on every cycle. Under `prefers-reduced-motion` nothing
-rotates and all four are listed. The timer skips ticks while the tab is
-hidden.
+between titles is long. A keyboard-accessible Pause/Play toggle beside the
+title lets any visitor stop or resume the rotation (WCAG 2.2.2). The full list
+is also rendered once for assistive tech with the animated copy `aria-hidden`,
+so assistive tech is not handed a different job title on every cycle. Under
+`prefers-reduced-motion` nothing rotates and all four are listed. The timer
+skips ticks while the tab is hidden or paused.
 
 ### Scrolling
 

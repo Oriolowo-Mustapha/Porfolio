@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
 
 import { roleTitles } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -32,6 +33,7 @@ type Tick = { index: number; prev: number | null };
 export function RolesRotator() {
   const [tick, setTick] = useState<Tick>({ index: 0, prev: null });
   const [reduce, setReduce] = useState(true);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -42,7 +44,7 @@ export function RolesRotator() {
   }, []);
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || paused) return;
 
     const id = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
@@ -53,7 +55,7 @@ export function RolesRotator() {
     }, ROTATE_MS);
 
     return () => window.clearInterval(id);
-  }, [reduce]);
+  }, [reduce, paused]);
 
   if (reduce) {
     return (
@@ -88,23 +90,38 @@ export function RolesRotator() {
   return (
     <>
       <span className="sr-only">{roleTitles.join(", ")}.</span>
-      <p
-        aria-hidden
-        className="font-display relative mt-4 h-[1.35em] w-full overflow-hidden text-2xl leading-tight sm:text-3xl"
-      >
-        {roleTitles.map((role, i) => (
-          <span
-            key={role}
-            className={cn(
-              "absolute inset-0 will-change-[transform,opacity,filter]",
-              "transition-[opacity,transform,filter] duration-300 ease-out-expo",
-              rollState(i),
-            )}
-          >
-            {role}
-          </span>
-        ))}
-      </p>
+      <div className="mt-4 flex w-full items-center gap-2.5">
+        <p
+          aria-hidden
+          className="font-display relative h-[1.35em] min-w-0 flex-1 overflow-hidden text-[1.375rem] leading-tight sm:text-3xl"
+        >
+          {roleTitles.map((role, i) => (
+            <span
+              key={role}
+              className={cn(
+                "absolute inset-0 will-change-[translate,opacity,filter]",
+                "transition-[opacity,translate,transform,filter] duration-300 ease-out-expo",
+                rollState(i),
+              )}
+            >
+              {role}
+            </span>
+          ))}
+        </p>
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          aria-label={paused ? "Play role rotation" : "Pause role rotation"}
+          title={paused ? "Play role rotation" : "Pause role rotation"}
+          className="pressable inline-flex size-6 shrink-0 items-center justify-center rounded-sm border border-rule bg-paper-raised/70 text-ink-faint transition-colors duration-150 hover:border-ink hover:text-ink"
+        >
+          {paused ? (
+            <Play className="size-3" aria-hidden />
+          ) : (
+            <Pause className="size-3" aria-hidden />
+          )}
+        </button>
+      </div>
     </>
   );
 }

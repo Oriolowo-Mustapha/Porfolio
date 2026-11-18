@@ -10,8 +10,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 border-t border-rule">
-      <div className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8">
+    <footer className="mt-24 border-t border-rule bg-paper-sunken/75">
+      <div className="scroll-settle mx-auto max-w-[1200px] px-5 py-10 sm:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-display text-3xl">

@@ -3,38 +3,37 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { Label } from "@/components/primitives";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { getProject, projects, type Project, type ProjectSlug } from "@/lib/projects";
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-/** Keep route-mount staggers inside the 160ms budget, however long the list. */
-const rowDelays = [
-  "reveal-delay-1",
-  "reveal-delay-2",
-  "reveal-delay-3",
-  "reveal-delay-4",
-] as const;
 
 export function ProjectIndex({ slugs }: { slugs?: readonly ProjectSlug[] }) {
   return (
     <section id="work" aria-labelledby="work-heading" className="border-b border-rule">
       <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
-        <div className="reveal flex items-baseline gap-4">
+        <ScrollReveal className="flex items-baseline gap-4">
           <Label className="text-signal tabular-nums">05</Label>
           <h2 id="work-heading" className="font-display text-3xl sm:text-4xl">
             Selected work
           </h2>
           <div aria-hidden className="mb-1.5 h-px flex-1 bg-rule" />
-        </div>
+        </ScrollReveal>
 
-        <p className="reveal reveal-delay-1 mt-6 max-w-xl text-ink-muted">
-          Flagship builds spanning AI verification, security infrastructure,
-          cooperative fintech, and organisational tooling.
-        </p>
+        <ScrollReveal delay={60}>
+          <p className="mt-6 max-w-xl text-ink-muted">
+            Flagship builds spanning AI verification, security infrastructure,
+            cooperative fintech, and organisational tooling.
+          </p>
+        </ScrollReveal>
 
         <ProjectRows slugs={slugs} className="mt-14 border-t border-rule" />
 
-        {slugs ? <AllProjectsLink className="mt-10" /> : null}
+        {slugs ? (
+          <ScrollReveal delay={120}>
+            <AllProjectsLink className="mt-10" />
+          </ScrollReveal>
+        ) : null}
       </div>
     </section>
   );
@@ -63,9 +62,15 @@ export function ProjectList({
 }) {
   return (
     <>
-      <h2 className="label reveal">{heading}</h2>
+      <ScrollReveal>
+        <h2 className="label">{heading}</h2>
+      </ScrollReveal>
       <ProjectRows limit={limit} className="mt-8 border-t border-rule" />
-      {limit ? <AllProjectsLink className="mt-10" /> : null}
+      {limit ? (
+        <ScrollReveal delay={100}>
+          <AllProjectsLink className="mt-10" />
+        </ScrollReveal>
+      ) : null}
     </>
   );
 }
@@ -91,15 +96,11 @@ function ProjectRows({
   ) as readonly Project[];
 
   return (
-    <ol className={className}>
+    <ol className={`project-list ${className ?? ""}`}>
       {list.map((p, i) => (
-        <li key={p.slug}>
-          <ProjectRow
-            project={p}
-            index={i + 1}
-            delay={rowDelays[Math.min(i, rowDelays.length - 1)]}
-          />
-        </li>
+        <ScrollReveal as="li" key={p.slug} delay={Math.min(i * 55, 220)}>
+          <ProjectRow project={p} index={i + 1} />
+        </ScrollReveal>
       ))}
     </ol>
   );
@@ -123,16 +124,14 @@ function AllProjectsLink({ className }: { className?: string }) {
 function ProjectRow({
   project,
   index,
-  delay,
 }: {
   project: Project;
   index: number;
-  delay: (typeof rowDelays)[number];
 }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className={`lift reveal group relative flex items-start gap-4 border-b border-rule py-7 transition-colors duration-150 sm:gap-6 hover:bg-paper-raised sm:px-4 sm:-mx-4 ${delay}`}
+      className="lift project-row group relative flex items-start gap-4 border-b border-rule py-7 sm:gap-6 hover:bg-paper-raised focus-visible:bg-paper-raised sm:px-4 sm:-mx-4 before:pointer-events-none before:absolute before:left-0 before:top-5 before:bottom-5 before:w-[2px] before:origin-bottom before:scale-y-0 before:bg-signal motion-safe:before:transition-transform before:duration-250 before:ease-out-expo hover:before:scale-y-100 focus-visible:before:scale-y-100"
     >
       <span className="label mt-2 w-7 shrink-0 tabular-nums text-signal">
         {pad(index)}
@@ -172,14 +171,14 @@ function ProjectRow({
       {project.image ? (
         <div
           aria-hidden
-          className="pointer-events-none absolute right-12 top-1/2 hidden size-40 -translate-y-1/2 overflow-hidden rounded-sm border border-rule opacity-0 shadow-none transition-opacity duration-200 ease-out-expo group-hover:opacity-100 lg:block xl:size-48"
+          className="pointer-events-none absolute right-12 top-1/2 hidden size-40 translate-y-[calc(-50%+8px)] scale-[0.96] overflow-hidden rounded-sm border border-rule opacity-0 shadow-none transition-[opacity,translate,scale] duration-300 ease-out-expo group-hover:-translate-y-1/2 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:-translate-y-1/2 group-focus-visible:scale-100 group-focus-visible:opacity-100 lg:block xl:size-48"
         >
           <Image
             src={project.image}
             alt=""
             fill
             sizes="192px"
-            className="object-cover"
+            className="object-cover scale-105 transition-[scale] duration-500 ease-out-expo group-hover:scale-100 group-focus-visible:scale-100"
           />
         </div>
       ) : null}

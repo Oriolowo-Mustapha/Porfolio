@@ -21,6 +21,144 @@ export type Project = {
 
 export const projects = [
   {
+    slug: "levvy",
+    title: "Levvy",
+    category: "AI · Accessibility",
+    image: "/levvy.png",
+    description:
+      "Real-time lecture accessibility platform with sub-3-second live captions, multilingual subtitle translation, Deepgram Aura-2 speech synthesis, and grounded mid-lecture Q&A backed by playable audio receipts.",
+    longDescription:
+      "Levvy is the accessibility layer for live lectures, built for HackGlobal 2026 (Polaris School of Technology). Hosts stream microphone or browser-tab audio in one click, and students join via a six-character room code to read synchronized original and translated captions, listen to Deepgram Aura-2 text-to-speech, and ask mid-lecture questions without raising a hand. Its core product rule is 'cite or say not covered': every AI answer, summary point, and flashcard is verified by a deterministic GroundingVerifier against real transcript millisecond offsets (±1000ms tolerance) and linked to a playable audio receipt via HTTP 206 Partial Content range streaming. The monorepo pairs a .NET 10 Clean Architecture backend (ASP.NET Core Minimal APIs, WebSockets, MediatR CQRS, FluentValidation, Entity Framework Core with Vultr Managed PostgreSQL, Hangfire, and Vultr S3-compatible Object Storage) with a Next.js 16 and React 19 standalone frontend, backed by 55 passing xUnit tests and 13 Playwright e2e + axe WCAG 2.2 AA scans.",
+    stack: [
+      ".NET 10",
+      "ASP.NET Core",
+      "C#",
+      "WebSockets",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Entity Framework Core",
+      "PostgreSQL",
+      "MediatR",
+      "CQRS",
+      "FluentValidation",
+      "Deepgram Nova-3",
+      "Deepgram Aura-2",
+      "Groq",
+      "Hangfire",
+      "Vultr Cloud",
+      "S3 Object Storage",
+      "xUnit",
+      "Playwright",
+      "Tailwind CSS",
+    ],
+    demoUrl: "https://levvy.tech",
+    backendUrl: "https://github.com/Oriolowo-Mustapha/Levvy",
+    modules: [
+      {
+        title: "Hot Audio Pipe & Resilient ASR",
+        detail:
+          "Streams 5-second WebM audio chunks over WebSockets directly into a ResilientAsrStreamer (Deepgram Nova-3 primary with diarization, Groq Whisper-large-v3-turbo circuit-breaker failover), bypassing MediatR overhead on the hot path to keep live caption latency under three seconds.",
+      },
+      {
+        title: "Deterministic Grounding (\"Cite or Say Not Covered\")",
+        detail:
+          "Enforces strict source attribution through a GroundingVerifier that validates every LLM citation against recorded TranscriptSegment.OffsetMs values (±1000ms tolerance) before returning an answer or explicitly reporting not_covered.",
+      },
+      {
+        title: "Playable Audio Receipts & S3 Range Streaming",
+        detail:
+          "Stores raw lecture recordings in Vultr S3-compatible Object Storage using streamed AWS SigV4 UNSIGNED-PAYLOAD uploads and serves HTTP 206 Partial Content byte ranges so tapping any receipt seeks straight to the professor's exact second.",
+      },
+      {
+        title: "Parallel Multilingual Subtitle Fan-Out & TTS",
+        detail:
+          "Translates finalized caption segments concurrently across active viewer language tracks via Groq (gpt-oss-120b with llama-3.3-70b-versatile fallback) and synthesizes on-demand spoken audio through Deepgram Aura-2.",
+      },
+      {
+        title: "Single-Use WebSocket Host Tickets",
+        detail:
+          "Protects live host audio upgrades with session-scoped, cryptographically random 30-second single-use tickets issued via POST /sessions/{id}/ws-ticket, preventing JWT exposure in browser WebSocket URLs.",
+      },
+      {
+        title: "Post-Lecture Study Packs",
+        detail:
+          "Triggers asynchronous Hangfire jobs when a session ends to compile timestamp-cited summaries and keyboard-operable flashcards anchored to the recording timeline.",
+      },
+      {
+        title: "End-to-End Verification & WCAG 2.2 AA",
+        detail:
+          "Backed by 55 passing xUnit tests and 13 Playwright e2e suites with automated axe WCAG 2 A/AA, 2.1 AA, and 2.2 AA scans across seven routes and seven viewport widths (360px–1920px).",
+      },
+    ],
+  },
+  {
+    slug: "ttwins-stitches",
+    title: "T Twins Stitches",
+    category: "E-Commerce · Client",
+    image: "/ttwinsstitches.jpg",
+    description:
+      "Production luxury bespoke tailoring e-commerce platform and REST API with HMAC-signed guest cart merging, atomic inventory reservation, Paystack and bank-transfer checkout, and fitting appointment scheduling.",
+    longDescription:
+      "Commissioned for Lagos-based luxury tailoring house T Twins Stitches, this full-stack commerce and booking platform powers catalogue browsing, variant-aware carts and wishlists, bespoke garment customisation, checkout, and studio fitting appointments. The backend is a .NET 10 Clean Architecture API at api.ttwinsstitches.com using CQRS with MediatR, FluentValidation, AutoMapper, and Entity Framework Core with PostgreSQL, paired with a React 19, TypeScript, Vite, Zustand, and Tailwind CSS v4 storefront at www.ttwinsstitches.com. Authentication runs entirely through SameSite=Strict HttpOnly cookies with 60-second grace-window refresh-token rotation and theft detection, while anonymous shoppers receive an HMAC-signed guest_id cookie that merges their cart and wishlist into their account on login.",
+    stack: [
+      ".NET 10",
+      "ASP.NET Core",
+      "C#",
+      "PostgreSQL",
+      "Entity Framework Core",
+      "MediatR",
+      "CQRS",
+      "FluentValidation",
+      "AutoMapper",
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Zustand",
+      "Tailwind CSS v4",
+      "Paystack",
+      "Cloudinary",
+      "Web Push (VAPID)",
+      "MailKit",
+      "Docker",
+      "Railway",
+      "Vercel",
+    ],
+    demoUrl: "https://www.ttwinsstitches.com",
+    modules: [
+      {
+        title: "HMAC-Signed Guest Identity & Auto-Merge",
+        detail:
+          "Issues a 30-day HMAC-signed HttpOnly guest_id cookie on first visit so anonymous shoppers can build carts and variant-aware wishlists, then idempotently merges both into their account on registration or login.",
+      },
+      {
+        title: "Cookie-First Auth & Theft Detection",
+        detail:
+          "Stores JWT access and SHA-256-hashed refresh tokens exclusively in SameSite=Strict HttpOnly cookies, rotating refresh tokens with a 60-second parallel-request grace window and revoking the full token chain if a retired token is replayed.",
+      },
+      {
+        title: "Atomic Inventory Reservation & Checkout",
+        detail:
+          "Reserves size-level and product-total stock inside a single database transaction before order creation, computes tiered Lagos and nationwide delivery fees, and releases reserved inventory automatically when unpaid orders expire or cancel.",
+      },
+      {
+        title: "Paystack & Bank-Transfer Payments",
+        detail:
+          "Supports Paystack hosted checkout with server-side amount verification and HMAC-SHA512 webhook confirmation alongside manual bank-transfer proof uploads and admin payment review workflows.",
+      },
+      {
+        title: "Fitting Appointment Engine",
+        detail:
+          "Exposes 30-minute studio fitting slots and prevents double-booking through serializable transactions, filtered unique database indexes, and per-customer active appointment caps.",
+      },
+      {
+        title: "Admin Web Push, Background Mail & Analytics",
+        detail:
+          "Delivers real-time VAPID Web Push notifications to admin devices on new orders, payments, and bookings, dispatches non-blocking transactional emails via MailKit, and aggregates paid revenue, top products, and customer spend.",
+      },
+    ],
+  },
+  {
     slug: "patchsignal",
     title: "PatchSignal",
     category: "AI · DevTools",
@@ -707,7 +845,8 @@ export function getProject(slug: string): Project | undefined {
 
 /** Homepage selection, independent of the full index order. */
 export const featuredSlugs = [
+  "levvy",
+  "ttwins-stitches",
   "instasafe",
-  "agroguardian-ai",
   "ajocore",
 ] as const satisfies readonly ProjectSlug[];
