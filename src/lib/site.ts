@@ -77,9 +77,10 @@ export const bio = [
     signal: ["easy to reason about", "easy to change"],
   },
   {
-    text: "I have shipped systems across fintech, agritech, edtech, and AI tooling, from cooperative savings and escrow payments to multi-LLM diagnostics, fact-checking, and skill-assessment platforms. I care about clear engineering decisions, dependable execution, and building software that can grow without becoming difficult to change.",
+    text: "I have shipped systems across fintech, healthtech, agritech, edtech, and AI tooling, from cooperative savings and escrow payments to multi-LLM diagnostics, fact-checking, and skill-assessment platforms. I care about clear engineering decisions, dependable execution, and building software that can grow without becoming difficult to change.",
     emphasis: [
       "fintech",
+      "healthtech",
       "agritech",
       "edtech",
       "AI tooling",
@@ -167,6 +168,18 @@ export const experience = [
  * page in `projects.ts`; every entry here has a shipping project behind it.
  */
 export const hackathons = [
+  {
+    event: "10Alytics Global Hackathon 2026",
+    organiser: "10Alytics",
+    location: "Global · Virtual",
+    date: "Dec 2026",
+    project: "MedLoop AI",
+    projectSlug: "medloop-ai",
+    result: "6th place · Top 11 Finalist",
+    track: "Health Track · UN SDG 12",
+    summary:
+      "Placed 6th overall (70% finale score) as a Top 11 finalist out of 394 registered teams for Team HackForge — building a predictive pharmaceutical expiry and circular redistribution platform calibrated on 10,324 USAID SCMS shipments and 24 geolocated Nigerian health facilities.",
+  },
   {
     event: "DevFest Abeokuta Buildathon",
     organiser: "DevFest Abeokuta 2026",

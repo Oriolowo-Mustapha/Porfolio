@@ -21,6 +21,78 @@ export type Project = {
 
 export const projects = [
   {
+    slug: "medloop-ai",
+    title: "MedLoop AI",
+    category: "AI · HealthTech",
+    image: "/medloop.png",
+    description:
+      "Predictive pharmaceutical expiry and circular redistribution platform that pairs a 93.8%-accurate expiry-risk classifier with a geospatial FEFO optimizer to move at-risk hospital stock to nearby clinics before it expires.",
+    longDescription:
+      "Built by Team HackForge for the 10Alytics Global Hackathon 2026 (UN SDG 12 · Health Track), where it finished as a Top 11 finalist and 6th overall (70% finale score) out of 394 registered teams. MedLoop AI addresses Sub-Saharan Africa's simultaneous surplus and scarcity medicine crisis — where urban tertiary hospitals discard 10%–35% of procured drugs while nearby Primary Health Centers face stockouts. Calibrated on 10,324 real USAID SCMS shipments ($1.628B commodity spend, Nigeria #1 globally with 1,194 shipments / $350.27M and 11.5% late arrivals) and 24 geolocated Nigerian Tertiary, Secondary, and PHC facilities across Lagos, Abuja FCT, Kano, Rivers, and Oyo, its expiry-risk classifier achieves 93.8% accuracy, 93.9% precision, 93.0% recall, 93.4% F1, and 0.984 ROC-AUC. The platform pairs a .NET 10 Clean Architecture backend (ASP.NET Core Minimal APIs, segregated CQRS with MediatR, FluentValidation, EF Core 10 with Supabase PostgreSQL / PgBouncer port 6543 pooler, pure JWT RBAC without ASP.NET Identity, 3-day persistent sessions, SHA-256 hash-chained audit logs, Telegram & WhatsApp PHC relays, and a data-grounded Gemini/OpenAI Supply Copilot) with a Next.js 16, React 19, TypeScript, and Recharts command center frontend.",
+    stack: [
+      ".NET 10",
+      "ASP.NET Core",
+      "C#",
+      "Entity Framework Core 10",
+      "PostgreSQL",
+      "Supabase",
+      "MediatR",
+      "CQRS",
+      "FluentValidation",
+      "JWT RBAC",
+      "BCrypt",
+      "Python",
+      "Machine Learning",
+      "Gemini API",
+      "OpenAI",
+      "Telegram Bot API",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Recharts",
+      "SWR",
+      "Tailwind CSS v4",
+      "Docker",
+      "xUnit",
+      "Render",
+      "Vercel",
+    ],
+    demoUrl: "https://medloop-ai-web.vercel.app",
+    backendUrl: "https://github.com/Oriolowo-Mustapha/MedLoop-AI",
+    modules: [
+      {
+        title: "Expiry-Risk ML Pipeline",
+        detail:
+          "Trained on 1,200 USAID-calibrated trajectories (80/20 holdout) to score pharmaceutical batch expiry risk at 93.8% accuracy and 0.984 ROC-AUC, projecting waste, financial loss, CO2e impact, and NAFDAC eligibility.",
+      },
+      {
+        title: "Geospatial FEFO Redistribution Optimizer",
+        detail:
+          "Matches at-risk hospital inventory to nearby clinics using Haversine distance calculations while enforcing cold-chain compatibility and strict NAFDAC >=45-day remaining shelf-life gates.",
+      },
+      {
+        title: "Pure JWT RBAC & 3-Day Persistent Sessions",
+        detail:
+          "Implements BCrypt password hashing, HMAC-SHA256 JWTs, single-use refresh-token rotation with replay detection, and PostgreSQL-persisted 72-hour sessions across CommandOfficer, HospitalPharmacist, PhcNurse, and Regulator roles.",
+      },
+      {
+        title: "Immutable SHA-256 Audit Chain",
+        detail:
+          "Records batch registrations, redistribution dispatches, and 401/403 RBAC access denials in a cryptographically hash-chained audit log for end-to-end regulatory chain-of-custody.",
+      },
+      {
+        title: "Rural PHC Telegram & WhatsApp Relays",
+        detail:
+          "Enables Primary Health Center nurses to verify identity via 6-digit codes, report low stock, check batch risk, and confirm circular transfer deliveries through 12 Telegram slash commands and WhatsApp bot workflows.",
+      },
+      {
+        title: "Data-Grounded AI Supply Copilot & Command Center",
+        detail:
+          "Combines a Gemini/OpenAI Supply Copilot grounded in live facility and batch telemetry with a role-scoped Next.js 16 + Recharts dashboard, bulk CSV/XLSX import, and SDG 12 impact ledger.",
+      },
+    ],
+  },
+  {
     slug: "levvy",
     title: "Levvy",
     category: "AI · Accessibility",
@@ -845,8 +917,8 @@ export function getProject(slug: string): Project | undefined {
 
 /** Homepage selection, independent of the full index order. */
 export const featuredSlugs = [
+  "medloop-ai",
   "levvy",
   "ttwins-stitches",
   "instasafe",
-  "ajocore",
 ] as const satisfies readonly ProjectSlug[];
