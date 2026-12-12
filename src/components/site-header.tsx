@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Search } from "lucide-react";
 
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -50,11 +51,22 @@ export function SiteHeader() {
           <span className="text-signal">.</span>
         </Link>
 
-        <div className="hidden md:block">
+        <div className="hidden xl:block">
           <BottomNavBar variant="labels" />
         </div>
 
-        <div className="col-start-3 justify-self-end">
+        <div className="col-start-3 flex items-center gap-2 justify-self-end">
+          <button
+            type="button"
+            onClick={() =>
+              window.dispatchEvent(new Event("open-command-palette"))
+            }
+            aria-label="Open command palette"
+            className="pressable inline-flex h-10 items-center gap-2 rounded-full border border-rule bg-paper-raised/70 px-3 font-mono text-[11px] text-ink-muted transition-colors hover:border-signal/60 hover:text-ink"
+          >
+            <Search className="size-3.5" aria-hidden />
+            <span className="hidden sm:inline">⌘K</span>
+          </button>
           <ThemeToggle />
         </div>
       </div>

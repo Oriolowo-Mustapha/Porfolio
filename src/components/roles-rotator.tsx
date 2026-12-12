@@ -90,10 +90,10 @@ export function RolesRotator() {
   return (
     <>
       <span className="sr-only">{roleTitles.join(", ")}.</span>
-      <div className="mt-4 flex w-full items-center gap-2.5">
+      <div className="mt-3 flex items-center gap-3">
         <p
           aria-hidden
-          className="font-display relative h-[1.35em] min-w-0 flex-1 overflow-hidden text-[1.375rem] leading-tight sm:text-3xl"
+          className="font-display relative h-[1.3em] w-[19rem] overflow-hidden text-xl font-medium leading-tight text-signal-deep sm:w-[24rem] sm:text-2xl"
         >
           {roleTitles.map((role, i) => (
             <span
@@ -113,7 +113,7 @@ export function RolesRotator() {
           onClick={() => setPaused((p) => !p)}
           aria-label={paused ? "Play role rotation" : "Pause role rotation"}
           title={paused ? "Play role rotation" : "Pause role rotation"}
-          className="pressable inline-flex size-6 shrink-0 items-center justify-center rounded-sm border border-rule bg-paper-raised/70 text-ink-faint transition-colors duration-150 hover:border-ink hover:text-ink"
+          className="pressable inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-rule bg-paper-raised/70 text-ink-faint transition-colors duration-150 hover:border-signal hover:text-signal"
         >
           {paused ? (
             <Play className="size-3" aria-hidden />

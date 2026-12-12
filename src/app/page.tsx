@@ -1,10 +1,11 @@
-import { Hero } from "@/components/hero";
-import { ProjectIndex } from "@/components/project-index";
+import { AboutSection } from "@/components/about";
 import { RolesSection } from "@/components/about-sections";
-import { featuredSlugs } from "@/lib/projects";
+import { ContactSection } from "@/components/contact";
+import { Hero } from "@/components/hero";
+import { SkillsShowcase } from "@/components/skills-showcase";
+import { WorkAndHackathons } from "@/components/work-and-hackathons";
 import { site } from "@/lib/site";
 
-/** Person schema so search engines and AI crawlers get a typed identity. */
 const personLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -45,8 +46,11 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
       />
       <Hero />
+      <SkillsShowcase />
+      <WorkAndHackathons />
       <RolesSection />
-      <ProjectIndex slugs={featuredSlugs} />
+      <AboutSection />
+      <ContactSection />
     </>
   );
 }

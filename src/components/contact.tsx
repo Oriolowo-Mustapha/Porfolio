@@ -1,14 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { Check, Copy } from "lucide-react";
 
 import { sendMessage, type ContactState } from "@/app/actions/contact";
-import { site } from "@/lib/site";
 import { SocialLink, socialLinks } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label as FieldLabel } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { site } from "@/lib/site";
 
 const initial: ContactState = { status: "idle" };
 
@@ -23,63 +24,94 @@ const channels = [
 
 export function Contact() {
   const [state, action, pending] = useActionState(sendMessage, initial);
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(site.email).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
     <section aria-labelledby="contact-heading">
       <h2
         id="contact-heading"
-        className="font-display reveal max-w-2xl text-[clamp(2rem,5.5vw,3.5rem)]"
+        className="font-display max-w-2xl text-4xl font-bold text-ink sm:text-5xl"
       >
-        Let&rsquo;s build something{" "}
-        <span className="italic text-signal">exceptional</span> together.
+        Let&rsquo;s work together
       </h2>
+      <p className="mt-3 max-w-xl text-base text-ink-muted sm:text-lg">
+        Open to full-time roles, backend contracts, and product builds. Reach
+        out directly or send a short brief below.
+      </p>
 
-      <div className="mt-14 grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div className="reveal reveal-delay-1">
-          <h3 className="label">Direct</h3>
-          <dl className="mt-5 space-y-4">
+      <div className="mt-12 grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+        <div>
+          <h3 className="text-sm font-semibold text-ink">Direct</h3>
+          <dl className="mt-5 space-y-5">
             {channels.map((c) => (
               <div key={c.label}>
-                <dt className="label">{c.label}</dt>
-                <dd className="mt-1">
+                <dt className="text-xs font-medium text-ink-faint">{c.label}</dt>
+                <dd className="mt-1 flex flex-wrap items-center gap-2.5">
                   <a
                     href={c.href}
                     target={c.href.startsWith("http") ? "_blank" : undefined}
                     rel={
-                      c.href.startsWith("http") ? "noopener noreferrer" : undefined
+                      c.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
                     }
-                    className="link-underline text-sm"
+                    className="link-underline text-base font-medium text-ink"
                   >
                     {c.value}
                   </a>
+                  {c.label === "Email" ? (
+                    <button
+                      type="button"
+                      onClick={copyEmail}
+                      aria-label="Copy email address"
+                      className="pressable inline-flex items-center gap-1 rounded-lg border border-rule bg-paper-raised px-2.5 py-1 text-xs font-medium text-ink-muted hover:border-signal hover:text-signal"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="size-3 text-signal" aria-hidden />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="size-3" aria-hidden />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  ) : null}
                 </dd>
               </div>
             ))}
           </dl>
 
           <div className="mt-10">
-            <h3 className="label">Social</h3>
-            <div className="mt-4 flex gap-2.5">
-              {socialLinks.map((social, index) => (
+            <h3 className="text-sm font-semibold text-ink">Social</h3>
+            <div className="mt-4 flex gap-3">
+              {socialLinks.map((social) => (
                 <SocialLink
                   key={social.network}
                   network={social.network}
                   label={social.label}
                   href={social.href}
-                  className={`reveal reveal-delay-${Math.min(index + 1, 4) as 1 | 2 | 3 | 4}`}
                 />
               ))}
             </div>
           </div>
 
-          <p className="label mt-10">
+          <p className="mt-10 text-sm text-ink-faint">
             {site.location} · Remote · {site.availability}
           </p>
         </div>
 
         <form
           action={action}
-          className="reveal reveal-delay-2 space-y-5"
+          className="space-y-5 rounded-3xl border border-rule bg-paper-raised p-6 sm:p-8"
           noValidate
         >
           <p className="sr-only" aria-hidden>
@@ -96,7 +128,9 @@ export function Contact() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="grid gap-2">
-              <FieldLabel htmlFor="name">Name</FieldLabel>
+              <FieldLabel htmlFor="name" className="text-sm font-medium text-ink">
+                Name
+              </FieldLabel>
               <Input
                 id="name"
                 name="name"
@@ -104,10 +138,13 @@ export function Contact() {
                 required
                 autoComplete="name"
                 placeholder="Your name"
+                className="h-11 rounded-xl bg-paper-sunken/70"
               />
             </div>
             <div className="grid gap-2">
-              <FieldLabel htmlFor="email">Email</FieldLabel>
+              <FieldLabel htmlFor="email" className="text-sm font-medium text-ink">
+                Email
+              </FieldLabel>
               <Input
                 id="email"
                 name="email"
@@ -115,28 +152,35 @@ export function Contact() {
                 required
                 autoComplete="email"
                 placeholder="you@example.com"
+                className="h-11 rounded-xl bg-paper-sunken/70"
               />
             </div>
           </div>
 
           <div className="grid gap-2">
-            <FieldLabel htmlFor="project_description">Project details</FieldLabel>
+            <FieldLabel
+              htmlFor="project_description"
+              className="text-sm font-medium text-ink"
+            >
+              Project details
+            </FieldLabel>
             <Textarea
               id="project_description"
               name="project_description"
               required
               rows={5}
-              placeholder="Briefly describe your project goals and timeline…"
+              placeholder="Tell me what you are building and your timeline"
+              className="rounded-xl bg-paper-sunken/70"
             />
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4 pt-1">
             <Button
               type="submit"
               disabled={pending}
-              className="pressable bg-ink text-paper hover:bg-signal"
+              className="pressable h-11 rounded-xl bg-signal px-6 text-sm font-semibold text-paper hover:bg-signal-deep"
             >
-              {pending ? "Sending…" : "Send message"}
+              {pending ? "Sending..." : "Send message"}
             </Button>
 
             <p role="status" aria-live="polite" className="text-sm">
@@ -153,5 +197,14 @@ export function Contact() {
         </form>
       </div>
     </section>
+  );
+}
+
+export function ContactSection() {
+  return (
+    <div id="contact" className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
+      <p className="mb-2 font-mono text-xs font-medium text-signal">Contact</p>
+      <Contact />
+    </div>
   );
 }

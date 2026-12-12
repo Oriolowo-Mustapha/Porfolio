@@ -3,10 +3,15 @@ export type ProjectModule = {
   detail: string;
 };
 
+export type ProjectKind = "Hackathon" | "Contract";
+
 export type Project = {
   slug: string;
   title: string;
   category: string;
+  kind?: ProjectKind;
+  hackathonName?: string;
+  coreStack?: readonly string[];
   image: string | null;
   /** Set when the project has no public URL — rendered as a plain label. */
   backendOnly?: boolean;
@@ -23,12 +28,15 @@ export const projects = [
   {
     slug: "medloop-ai",
     title: "MedLoop AI",
-    category: "AI · HealthTech",
+    category: "HealthTech",
+    kind: "Hackathon",
+    hackathonName: "10Alytics Global Hackathon 2026",
+    coreStack: [".NET 10", "PostgreSQL", "Next.js 16", "ML"],
     image: "/medloop.png",
     description:
-      "Predictive pharmaceutical expiry and circular redistribution platform that pairs a 93.8%-accurate expiry-risk classifier with a geospatial FEFO optimizer to move at-risk hospital stock to nearby clinics before it expires.",
+      "Predicts hospital medicine expiry risk with 93.8% accuracy and routes surplus stock to nearby clinics before it goes to waste.",
     longDescription:
-      "Built by Team HackForge for the 10Alytics Global Hackathon 2026 (UN SDG 12 · Health Track), where it finished as a Top 11 finalist and 6th overall (70% finale score) out of 394 registered teams. MedLoop AI addresses Sub-Saharan Africa's simultaneous surplus and scarcity medicine crisis — where urban tertiary hospitals discard 10%–35% of procured drugs while nearby Primary Health Centers face stockouts. Calibrated on 10,324 real USAID SCMS shipments ($1.628B commodity spend, Nigeria #1 globally with 1,194 shipments / $350.27M and 11.5% late arrivals) and 24 geolocated Nigerian Tertiary, Secondary, and PHC facilities across Lagos, Abuja FCT, Kano, Rivers, and Oyo, its expiry-risk classifier achieves 93.8% accuracy, 93.9% precision, 93.0% recall, 93.4% F1, and 0.984 ROC-AUC. The platform pairs a .NET 10 Clean Architecture backend (ASP.NET Core Minimal APIs, segregated CQRS with MediatR, FluentValidation, EF Core 10 with Supabase PostgreSQL / PgBouncer port 6543 pooler, pure JWT RBAC without ASP.NET Identity, 3-day persistent sessions, SHA-256 hash-chained audit logs, Telegram & WhatsApp PHC relays, and a data-grounded Gemini/OpenAI Supply Copilot) with a Next.js 16, React 19, TypeScript, and Recharts command center frontend.",
+      "Built by Team HackForge for the 10Alytics Global Hackathon 2026 (UN SDG 12, Health Track), finishing as a Top 11 finalist and 6th overall (70% finale score) out of 394 registered teams. MedLoop AI addresses Sub-Saharan Africa's simultaneous surplus and scarcity medicine crisis, where urban tertiary hospitals discard 10% to 35% of procured drugs while nearby Primary Health Centers face stockouts. Calibrated on 10,324 real USAID SCMS shipments ($1.628B commodity spend, Nigeria #1 globally with 1,194 shipments / $350.27M and 11.5% late arrivals) and 24 geolocated Nigerian Tertiary, Secondary, and PHC facilities across Lagos, Abuja FCT, Kano, Rivers, and Oyo, its expiry-risk classifier achieves 93.8% accuracy, 93.9% precision, 93.0% recall, 93.4% F1, and 0.984 ROC-AUC. The platform pairs a .NET 10 Clean Architecture backend (ASP.NET Core Minimal APIs, segregated CQRS with MediatR, FluentValidation, EF Core 10 with Supabase PostgreSQL / PgBouncer port 6543 pooler, pure JWT RBAC without ASP.NET Identity, 3-day persistent sessions, SHA-256 hash-chained audit logs, Telegram & WhatsApp PHC relays, and a data-grounded Gemini/OpenAI Supply Copilot) with a Next.js 16, React 19, TypeScript, and Recharts command center frontend.",
     stack: [
       ".NET 10",
       "ASP.NET Core",
@@ -95,10 +103,13 @@ export const projects = [
   {
     slug: "levvy",
     title: "Levvy",
-    category: "AI · Accessibility",
+    category: "Accessibility",
+    kind: "Hackathon",
+    hackathonName: "HackGlobal 2026",
+    coreStack: [".NET 10", "WebSockets", "Deepgram", "Next.js 16"],
     image: "/levvy.png",
     description:
-      "Real-time lecture accessibility platform with sub-3-second live captions, multilingual subtitle translation, Deepgram Aura-2 speech synthesis, and grounded mid-lecture Q&A backed by playable audio receipts.",
+      "Live lecture accessibility with sub-3-second captions, multilingual subtitles, and cited Q&A backed by playable audio receipts.",
     longDescription:
       "Levvy is the accessibility layer for live lectures, built for HackGlobal 2026 (Polaris School of Technology). Hosts stream microphone or browser-tab audio in one click, and students join via a six-character room code to read synchronized original and translated captions, listen to Deepgram Aura-2 text-to-speech, and ask mid-lecture questions without raising a hand. Its core product rule is 'cite or say not covered': every AI answer, summary point, and flashcard is verified by a deterministic GroundingVerifier against real transcript millisecond offsets (±1000ms tolerance) and linked to a playable audio receipt via HTTP 206 Partial Content range streaming. The monorepo pairs a .NET 10 Clean Architecture backend (ASP.NET Core Minimal APIs, WebSockets, MediatR CQRS, FluentValidation, Entity Framework Core with Vultr Managed PostgreSQL, Hangfire, and Vultr S3-compatible Object Storage) with a Next.js 16 and React 19 standalone frontend, backed by 55 passing xUnit tests and 13 Playwright e2e + axe WCAG 2.2 AA scans.",
     stack: [
@@ -167,10 +178,12 @@ export const projects = [
   {
     slug: "ttwins-stitches",
     title: "T Twins Stitches",
-    category: "E-Commerce · Client",
+    category: "E-Commerce",
+    kind: "Contract",
+    coreStack: [".NET 10", "React 19", "PostgreSQL", "Paystack"],
     image: "/ttwinsstitches.jpg",
     description:
-      "Production luxury bespoke tailoring e-commerce platform and REST API with HMAC-signed guest cart merging, atomic inventory reservation, Paystack and bank-transfer checkout, and fitting appointment scheduling.",
+      "Production storefront and booking API for a Lagos tailoring house, featuring guest cart merging, stock reservation, and Paystack checkout.",
     longDescription:
       "Commissioned for Lagos-based luxury tailoring house T Twins Stitches, this full-stack commerce and booking platform powers catalogue browsing, variant-aware carts and wishlists, bespoke garment customisation, checkout, and studio fitting appointments. The backend is a .NET 10 Clean Architecture API at api.ttwinsstitches.com using CQRS with MediatR, FluentValidation, AutoMapper, and Entity Framework Core with PostgreSQL, paired with a React 19, TypeScript, Vite, Zustand, and Tailwind CSS v4 storefront at www.ttwinsstitches.com. Authentication runs entirely through SameSite=Strict HttpOnly cookies with 60-second grace-window refresh-token rotation and theft detection, while anonymous shoppers receive an HMAC-signed guest_id cookie that merges their cart and wishlist into their account on login.",
     stack: [
@@ -233,12 +246,15 @@ export const projects = [
   {
     slug: "patchsignal",
     title: "PatchSignal",
-    category: "AI · DevTools",
+    category: "DevTools",
+    kind: "Hackathon",
+    hackathonName: "Hacktoberfest Hack Day",
+    coreStack: ["TypeScript", "Next.js 15", "Docker", "Gemma 4"],
     image: "/patchsignal.png",
     description:
-      "AI-assisted bug-reproduction evidence system that turns a vague report into a real executed test and a deterministic Reproduced, Not reproduced, or Inconclusive verdict.",
+      "Turns vague bug reports into isolated Docker test runs with deterministic Reproduced, Not reproduced, or Inconclusive verdicts.",
     longDescription:
-      "PatchSignal's design thesis is that an AI-generated explanation is a hypothesis, while an observed execution result is evidence. Winner of Best Open-Source AI Project at the B54 Hacktoberfest Hack Day, FUNAAB, Abeokuta. Given a public GitHub repository, a bug report, and up to three screenshots, the backend uses open-weight Gemma 4 to extract structured, provenance-labelled evidence and open questions, pins the repository's default-branch commit, generates a candidate Vitest test, and executes target and control runs in a disposable Docker sandbox. Unit-tested deterministic rules — never the model — issue the final verdict, and every investigation ends in a markdown evidence package with a prefilled GitHub issue URL that a human files. The service is a Next.js 15 TypeScript API with Prisma and PostgreSQL, a from-scratch durable job queue with lease-based crash recovery, and a separately hosted token-authenticated Docker runner.",
+      "PatchSignal's design thesis is that an AI-generated explanation is a hypothesis, while an observed execution result is evidence. Winner of Best Open-Source AI Project at the B54 Hacktoberfest Hack Day, FUNAAB, Abeokuta. Given a public GitHub repository, a bug report, and up to three screenshots, the backend uses open-weight Gemma 4 to extract structured, provenance-labelled evidence and open questions, pins the repository's default-branch commit, generates a candidate Vitest test, and executes target and control runs in a disposable Docker sandbox. Unit-tested deterministic rules, never the model, issue the final verdict, and every investigation ends in a markdown evidence package with a prefilled GitHub issue URL that a human files. The service is a Next.js 15 TypeScript API with Prisma and PostgreSQL, a from-scratch durable job queue with lease-based crash recovery, and a separately hosted token-authenticated Docker runner.",
     stack: [
       "TypeScript",
       "Next.js 15",
@@ -300,12 +316,15 @@ export const projects = [
   {
     slug: "farmhand",
     title: "FarmHand",
-    category: "AI · AgriTech",
+    category: "AgriTech",
+    kind: "Hackathon",
+    hackathonName: "DevFest Abeokuta Buildathon",
+    coreStack: [".NET 10", "PostgreSQL", "Flutterwave", "Gemini"],
     image: "/farmhand.png",
     description:
-      "AI-assisted livestock and poultry health platform connecting smallholder Nigerian farmers to veterinarians through structured reports, vet coordination, and verified consultation payments.",
+      "Multilingual livestock health platform linking Nigerian farmers to vets with structured triage reports and verified consultation payments.",
     longDescription:
-      "FarmHand, built by Team HackForge for the DevFest Abeokuta 2026 Buildathon (theme: Build. Secure. Scale.), took 3rd place from the summit's field of teams. Farmers record a concern once — text, manual counts, photos, or voice notes in English, Yoruba, Hausa, Igbo, or Nigerian Pidgin — and Gemini with a Groq fallback structures it into fields and a source-labelled urgency assessment against a deterministic rule baseline, with the farmer reviewing and correcting before anything is confirmed. High and critical confirmations open a case file that carries into an open or targeted vet request, atomic vet acceptance, a server-generated consultation fee quote, Flutterwave payment with server-side verification and signature-checked webhooks, and a vet-authored treatment plan with dated steps and follow-ups. The platform is .NET 10 Clean Architecture with CQRS via MediatR, a Next.js 16 same-origin BFF that keeps tokens in HttpOnly cookies, PostgreSQL 18, AES-256-GCM field encryption, and an installable offline-capable PWA — backed by 99 passing tests, production configuration guards, k6 load benchmarks, and a Docker Compose reference deployment behind Caddy TLS.",
+      "FarmHand, built by Team HackForge for the DevFest Abeokuta 2026 Buildathon (theme: Build. Secure. Scale.), took 3rd place from the summit's field of teams. Farmers record a concern once using text, manual counts, photos, or voice notes in English, Yoruba, Hausa, Igbo, or Nigerian Pidgin, and Gemini with a Groq fallback structures it into fields and a source-labelled urgency assessment against a deterministic rule baseline, with the farmer reviewing and correcting before anything is confirmed. High and critical confirmations open a case file that carries into an open or targeted vet request, atomic vet acceptance, a server-generated consultation fee quote, Flutterwave payment with server-side verification and signature-checked webhooks, and a vet-authored treatment plan with dated steps and follow-ups. The platform is .NET 10 Clean Architecture with CQRS via MediatR, a Next.js 16 same-origin BFF that keeps tokens in HttpOnly cookies, PostgreSQL 18, AES-256-GCM field encryption, and an installable offline-capable PWA backed by 99 passing tests, production configuration guards, k6 load benchmarks, and a Docker Compose reference deployment behind Caddy TLS.",
     stack: [
       ".NET 10",
       "ASP.NET Core",
@@ -374,10 +393,13 @@ export const projects = [
   {
     slug: "agroguardian-ai",
     title: "AgroGuardian AI",
-    category: "AI · Agriculture",
+    category: "AgriTech",
+    kind: "Hackathon",
+    hackathonName: "G-SPARK Summit 1.0",
+    coreStack: ["Node.js", "TypeScript", "MongoDB", "BullMQ"],
     image: "/agroguardian.webp",
     description:
-      "Enterprise-grade climate-smart agriculture platform with multi-modal AI diagnostics, hyper-local climate-risk modeling, autonomous carbon MRV, and bankable Resilience Scores.",
+      "Climate-smart farming backend with multimodal crop diagnostics, risk modeling, and EXIF-verified carbon credit tracking.",
     longDescription:
       "AgroGuardian AI is an enterprise-grade AgriTech backend platform engineered to bridge smallholder farming, multi-modal veterinary and agronomy intelligence, and the voluntary carbon-credit economy. It provides automated farm operations with instant visual diagnostics, climate-risk modeling conditioned on soil and irrigation, autonomous carbon measurement, reporting, and verification through EXIF-geofenced photographic proof, and a dynamic Resilience Score from 0–100. The backend uses Node.js, TypeScript, Express 5, MongoDB, Redis, and BullMQ. At the G-SPARK Summit 1.0 hackathon at FUNAAB, Abeokuta, AgroGuardian AI took 2nd runner-up and the ₦200,000 prize.",
     stack: [
@@ -682,6 +704,7 @@ export const projects = [
     slug: "resumeefy-jobs-backend",
     title: "Resumeefy Jobs Backend",
     category: "Jobs · Backend",
+    kind: "Contract",
     image: null,
     description:
       "A scalable Node.js (Express) REST API for a job board platform, featuring JWT auth, role-based access, background processing with BullMQ, and Google OAuth.",
@@ -915,10 +938,22 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-/** Homepage selection, independent of the full index order. */
-export const featuredSlugs = [
+/** Curated homepage showcase: all 5 hackathon builds + T Twins Stitches contract. */
+export const showcaseSlugs = [
   "medloop-ai",
-  "levvy",
   "ttwins-stitches",
-  "instasafe",
+  "levvy",
+  "patchsignal",
+  "farmhand",
+  "agroguardian-ai",
 ] as const satisfies readonly ProjectSlug[];
+
+export const showcaseProjects: readonly Project[] = showcaseSlugs.flatMap(
+  (slug) => {
+    const found = getProject(slug);
+    return found ? [found] : [];
+  },
+);
+
+/** Homepage selection, independent of the full index order. */
+export const featuredSlugs = showcaseSlugs;

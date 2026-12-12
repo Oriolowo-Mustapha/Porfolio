@@ -1,248 +1,241 @@
 import Link from "next/link";
+import { ArrowUpRight, Award } from "lucide-react";
 
-import { Label, Leader } from "@/components/primitives";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { HackathonResult, experience, hackathons, skills as skillGroups } from "@/lib/site";
+import { getProject, type Project } from "@/lib/projects";
+import {
+  experience,
+  hackathons,
+  skills as skillGroups,
+  type HackathonResult,
+} from "@/lib/site";
 
-/**
- * Technical-skills body. Rendered inside `/about`, below the biography.
- *
- * Carries its own top rule because `PageBody` stacks its children flush — this
- * is always the second section on the page, so the divider is not a prop that
- * could be forgotten at the call site.
- *
- * The stack belongs with the biography rather than the roles: these are the tools
- * this person works with, which is a fact about them, not about a job they
- * happened to hold.
- *
- * The supplied taxonomy mixes products, language versions, architectural
- * patterns, providers, and operational practices. It is therefore rendered as
- * capability prose with one restrained ochre marker per line, rather than
- * forcing a brand mark onto concepts that do not have brands.
- */
 export function Stack() {
   return (
     <section
       aria-labelledby="technical-skills-heading"
       className="mt-16 border-t border-rule pt-10"
     >
-      <ScrollReveal>
-        <h2 id="technical-skills-heading" className="label">
-          Technical skills
-        </h2>
-      </ScrollReveal>
-
-      <div className="mt-8 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-        {skillGroups.map((group, i) => (
-          <ScrollReveal
-            key={group.label}
-            delay={Math.min((i % 2) * 60, 120)}
-            className="min-w-0"
-          >
-            <h3 className="label">{group.label}</h3>
-            <ul className="mt-4 space-y-2.5">
+      <h2 id="technical-skills-heading" className="font-display text-2xl text-ink">
+        Technical skills
+      </h2>
+      <div className="mt-8 grid gap-8 sm:grid-cols-2">
+        {skillGroups.map((group) => (
+          <div key={group.label}>
+            <h3 className="text-sm font-semibold text-ink">{group.label}</h3>
+            <ul className="mt-3 space-y-2 text-sm text-ink-muted">
               {group.items.map((item) => (
-                <li key={item} className="min-w-0">
-                  <Leader>
-                    <span className="flex min-w-0 flex-1 items-start gap-2.5">
-                      <span
-                        aria-hidden
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-signal"
-                      />
-                      <span className="min-w-0 flex-1 break-words text-sm text-ink">{item}</span>
-                    </span>
-                  </Leader>
-                </li>
+                <li key={item}>{item}</li>
               ))}
             </ul>
-          </ScrollReveal>
+          </div>
         ))}
       </div>
     </section>
   );
 }
 
-/**
- * Hackathon results timeline. Rendered by `/about`, between the biography and
- * the technical stack.
- *
- * Follows the same timeline grammar as `Experience` — dated left rail, rule,
- * display heading, context line, prose — because a competition result is a
- * dated fact too. The result is the signal-coloured word; the podium project
- * links to its full project page.
- */
-function HackathonEntry({
+function HackathonLedgerRow({
   result,
+  onOpenCaseStudy,
   delay = 0,
 }: {
   result: HackathonResult;
+  onOpenCaseStudy?: (project: Project) => void;
   delay?: number;
 }) {
+  const linkedProject = getProject(result.projectSlug);
+
   return (
     <ScrollReveal
       as="li"
       delay={delay}
-      className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-10"
+      className="group grid gap-6 border-t border-rule py-9 transition-colors hover:bg-paper-raised/45 sm:px-5 sm:-mx-5 sm:rounded-2xl lg:grid-cols-[200px_1fr_auto] lg:items-start lg:gap-10"
     >
-      <div className="flex items-center gap-3 sm:w-40 sm:flex-col sm:items-start sm:gap-2">
-        <span
-          aria-hidden
-          className="size-1.5 shrink-0 rounded-full bg-signal"
-        />
-        <span className="label tabular-nums">{result.date}</span>
+      {/* Left: bold placement & date */}
+      <div className="flex items-baseline justify-between gap-4 lg:flex-col lg:gap-1.5">
+        <p className="font-display text-3xl font-bold tabular-nums text-signal sm:text-4xl">
+          {result.result}
+        </p>
+        <p className="font-mono text-sm text-ink-faint">{result.date}</p>
       </div>
 
-      <div className="border-t border-rule pt-4 sm:border-0 sm:pt-0">
-        <h3 className="font-display text-2xl">
-          <Link href={`/projects/${result.projectSlug}`} className="link-underline">
-            {result.project}
-          </Link>
+      {/* Center: visible Hackathon name stamp + project title + impact */}
+      <div>
+        <div className="inline-flex items-center gap-2 rounded-full border border-signal/35 bg-signal-soft px-3.5 py-1 text-xs font-semibold text-signal-deep">
+          <Award className="size-3.5 shrink-0 text-signal" aria-hidden />
+          <span>{result.event}</span>
+        </div>
+
+        <h3 className="font-display mt-4 text-3xl font-bold text-ink">
+          {result.project}
         </h3>
-        <p className="mt-1.5 text-sm text-ink-muted">
-          <span className="text-signal">{result.result}</span> · {result.track} ·{" "}
-          {result.event} · <span className="text-ink">{result.location}</span>
+        <p className="mt-1 text-sm font-medium text-ink-faint">
+          {result.track} · {result.location}
         </p>
 
-        <p className="mt-4 max-w-2xl text-ink-muted">{result.summary}</p>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+          {result.summary}
+        </p>
+      </div>
+
+      {/* Right: dossier trigger */}
+      <div className="lg:pt-1">
+        {onOpenCaseStudy && linkedProject ? (
+          <button
+            type="button"
+            onClick={() => onOpenCaseStudy(linkedProject)}
+            className="pressable inline-flex items-center gap-1.5 rounded-xl border border-rule-strong/60 bg-paper-raised px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-signal hover:text-signal"
+          >
+            Read case study
+            <ArrowUpRight className="size-4" aria-hidden />
+          </button>
+        ) : (
+          <Link
+            href={`/projects/${result.projectSlug}`}
+            className="pressable inline-flex items-center gap-1.5 rounded-xl border border-rule-strong/60 bg-paper-raised px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-signal hover:text-signal"
+          >
+            Read case study
+            <ArrowUpRight className="size-4" aria-hidden />
+          </Link>
+        )}
       </div>
     </ScrollReveal>
   );
 }
 
-/** Hackathon wins. Rendered by /about, which owns the page chrome. */
-export function Hackathons() {
+export function HackathonsSection({
+  onOpenCaseStudy,
+}: {
+  onOpenCaseStudy?: (project: Project) => void;
+}) {
   return (
     <section
-      aria-labelledby="hackathons-heading"
-      className="mt-16 border-t border-rule pt-10"
+      id="hackathons"
+      aria-labelledby="hackathons-section-heading"
+      className="relative overflow-hidden border-b border-rule bg-paper-sunken/70"
     >
-      <ScrollReveal>
-        <h2 id="hackathons-heading" className="label">
-          Hackathons
-        </h2>
-      </ScrollReveal>
-
-      <ol className="mt-8 space-y-14">
-        {hackathons.map((result, i) => (
-          <HackathonEntry
-            key={`${result.event}-${result.project}`}
-            result={result}
-            delay={Math.min(i * 60, 180)}
-          />
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-/**
- * The timeline itself, shared by `/roles` and the home page.
- *
- * Split out because the two callers disagree about chrome: `/roles` sits inside
- * a `PageHero` and only needs a heading, while home needs the full section
- * treatment. Duplicating the markup to get that would mean two copies of the
- * timeline drifting apart on the first content change.
- */
-function Timeline() {
-  return (
-    <ol className="mt-8 space-y-14">
-      {experience.map((job, i) => (
-        <ScrollReveal
-          as="li"
-          key={`${job.org}-${job.start}`}
-          delay={Math.min(i * 60, 180)}
-          className="grid gap-4 sm:grid-cols-[auto_1fr] sm:gap-10"
-        >
-          <div className="flex items-center gap-3 sm:w-40 sm:flex-col sm:items-start sm:gap-2">
-            <span
-              aria-hidden
-              className={
-                job.current
-                  ? "size-1.5 rounded-full bg-signal motion-safe:animate-pulse"
-                  : "size-1.5 rounded-full bg-rule-strong"
-              }
-            />
-            <span className="label tabular-nums">
-              {job.start} — {job.end}
-            </span>
-          </div>
-
-          <div className="border-t border-rule pt-4 sm:border-0 sm:pt-0">
-            <h3 className="font-display text-2xl">{job.role}</h3>
-            <p className="mt-1.5 text-sm text-ink-muted">
-              <span className="text-ink">{job.org}</span> · {job.kind} ·{" "}
-              {job.location}
-            </p>
-
-            <ul className="mt-5 max-w-2xl space-y-2.5">
-              {job.bullets.map((b) => (
-                <li key={b} className="flex gap-3 text-ink-muted">
-                  <span aria-hidden className="text-signal">
-                    —
-                  </span>
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-
-            <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-1.5">
-              {job.stack.map((s) => (
-                <li key={s} className="label">
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </div>
+      <div
+        aria-hidden
+        className="halftone-ember-subtle pointer-events-none absolute inset-0 opacity-25"
+      />
+      <div className="relative mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
+        <ScrollReveal>
+          <p className="font-mono text-xs font-medium text-signal">
+            Competition record
+          </p>
+          <h2
+            id="hackathons-section-heading"
+            className="font-display mt-2 text-4xl font-bold text-ink sm:text-5xl"
+          >
+            Hackathons
+          </h2>
+          <p className="mt-3 max-w-xl text-base text-ink-muted sm:text-lg">
+            Four builds shipped under tight competition clocks, from global
+            finalists to category wins.
+          </p>
         </ScrollReveal>
-      ))}
-    </ol>
-  );
-}
 
-/** Experience timeline. Rendered by /roles, which owns the page chrome. */
-export function Experience() {
-  return (
-    <section aria-labelledby="roles-heading">
-      <ScrollReveal>
-        <h2 id="roles-heading" className="label">
-          Positions
-        </h2>
-      </ScrollReveal>
-      <Timeline />
+        <ol className="mt-12 border-b border-rule">
+          {hackathons.map((result, i) => (
+            <HackathonLedgerRow
+              key={`${result.event}-${result.project}`}
+              result={result}
+              onOpenCaseStudy={onOpenCaseStudy}
+              delay={Math.min(i * 55, 165)}
+            />
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
 
-/**
- * Roles section for the home page. Carries the same folio chrome as
- * `ProjectIndex` so the two sections read as siblings rather than one of them
- * looking like it was pasted in.
- */
+export function Hackathons() {
+  return <HackathonsSection />;
+}
+
 export function RolesSection() {
   return (
     <section
       id="roles"
       aria-labelledby="roles-section-heading"
-      className="border-b border-rule bg-paper-sunken/60"
+      className="border-b border-rule"
     >
-      <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
-        <ScrollReveal className="flex items-baseline gap-4">
-          <Label className="text-signal tabular-nums">04</Label>
-          <h2 id="roles-section-heading" className="font-display text-3xl sm:text-4xl">
+      <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
+        <ScrollReveal>
+          <p className="font-mono text-xs font-medium text-signal">Experience</p>
+          <h2
+            id="roles-section-heading"
+            className="font-display mt-2 text-4xl font-bold text-ink sm:text-5xl"
+          >
             Roles
           </h2>
-          <div aria-hidden className="mb-1.5 h-px flex-1 bg-rule" />
-        </ScrollReveal>
-
-        <ScrollReveal delay={60}>
-          <p className="mt-6 max-w-xl text-ink-muted">
-            Three years building production backends — from REST APIs and
-            authentication to AI pipelines that had to hold up under real traffic.
+          <p className="mt-3 max-w-xl text-base text-ink-muted sm:text-lg">
+            Engineering positions building production APIs, payment flows, and
+            relational data layers.
           </p>
         </ScrollReveal>
 
-        <Timeline />
+        <ol className="mt-12 space-y-5">
+          {experience.map((job, i) => (
+            <ScrollReveal
+              as="li"
+              key={`${job.org}-${job.start}`}
+              delay={Math.min(i * 60, 180)}
+              className="rounded-3xl border border-rule bg-paper-raised/85 p-6 transition-colors hover:border-signal/45 sm:p-8"
+            >
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3 className="font-display text-2xl font-bold text-ink sm:text-3xl">
+                    {job.org}
+                  </h3>
+                  <p className="mt-1.5 flex flex-wrap items-center gap-2.5 text-base font-medium text-ink-muted">
+                    <span className="text-ink">{job.role}</span>
+                    <span className="rounded-full border border-rule bg-paper-sunken px-2.5 py-0.5 text-xs font-medium text-signal-deep">
+                      {job.kind}
+                    </span>
+                  </p>
+                </div>
+
+                <div className="sm:text-right">
+                  <p className="font-mono text-sm font-medium tabular-nums text-ink">
+                    {job.start} to {job.end}
+                  </p>
+                  <p className="mt-1 text-sm text-ink-faint">{job.location}</p>
+                </div>
+              </div>
+
+              <ul className="mt-6 max-w-3xl space-y-3 text-base leading-relaxed text-ink-muted">
+                {job.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-3">
+                    <span
+                      aria-hidden
+                      className="mt-2.5 size-1.5 shrink-0 rounded-full bg-signal"
+                    />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <ul className="mt-6 flex flex-wrap gap-2 border-t border-rule pt-5">
+                {job.stack.map((s) => (
+                  <li
+                    key={s}
+                    className="rounded-lg border border-rule bg-paper-sunken px-3 py-1 font-mono text-xs text-ink-muted"
+                  >
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </ScrollReveal>
+          ))}
+        </ol>
       </div>
     </section>
   );
+}
+
+export function Experience() {
+  return <RolesSection />;
 }

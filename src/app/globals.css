@@ -7,10 +7,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-sans-face);
   --font-mono: var(--font-jetbrains);
-  --font-serif: var(--font-instrument);
-  --font-display: var(--font-instrument);
+  --font-serif: var(--font-display-face);
+  --font-display: var(--font-display-face);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -59,14 +59,14 @@
   --color-dock-border: var(--dock-border);
   --color-dock-active: var(--dock-active);
 
-  /* 2px: paper does not have rounded corners. */
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
-  --radius-3xl: 6px;
-  --radius-4xl: 8px;
+  /* Editorial Book / Folio radii — generous curves for visual warmth. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
 
   /* Motion — Emil Kowalski & editorial gallery curves, never ease-in for arrivals. */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -86,115 +86,115 @@
     color-scheme: light;
   }
 
-  /* Light palette — Warm archival cotton paper + tonal chapter steps. */
-  --paper-light: oklch(0.966 0.008 82);
-  --paper-raised-light: oklch(0.986 0.005 82);
-  --paper-sunken-light: oklch(0.944 0.012 78);
-  --paper-tint-light: oklch(0.954 0.018 58);
-  --ink-light: oklch(0.165 0.012 65);
-  --ink-muted-light: oklch(0.42 0.012 68);
-  --ink-faint-light: oklch(0.51 0.012 68);
-  --rule-light: oklch(0.865 0.012 76);
-  --rule-strong-light: oklch(0.58 0.015 68);
-  --signal-light: oklch(0.49 0.165 38);
-  --signal-deep-light: oklch(0.41 0.15 36);
-  --signal-soft-light: oklch(0.925 0.038 52);
-  --dock-light: oklch(0.992 0.005 82);
-  --dock-border-light: oklch(0.865 0.032 48);
-  --dock-active-light: oklch(0.845 0.062 46);
-  --secondary-light: oklch(0.945 0.006 85);
-  --destructive-light: oklch(0.5 0.17 27);
+  /* Light palette — Warm Ember Parchment (derived from #FFE1B8 & #1A0B07). */
+  --paper-light: #FFF6EA;
+  --paper-raised-light: #FFFBF5;
+  --paper-sunken-light: #F7E7D2;
+  --paper-tint-light: #FFE9CC;
+  --ink-light: #1A0B07;
+  --ink-muted-light: #52362B;
+  --ink-faint-light: #7A594A;
+  --rule-light: rgba(26, 11, 7, 0.14);
+  --rule-strong-light: rgba(26, 11, 7, 0.34);
+  --signal-light: #D9440F;
+  --signal-deep-light: #B83508;
+  --signal-soft-light: rgba(255, 90, 31, 0.12);
+  --dock-light: #FFFBF5;
+  --dock-border-light: rgba(217, 68, 15, 0.24);
+  --dock-active-light: rgba(255, 90, 31, 0.16);
+  --secondary-light: #F5E6D3;
+  --destructive-light: #B91C1C;
 
-  /* Dark palette — Warm carbon / obsidian folio. */
-  --paper-dark: oklch(0.165 0.008 68);
-  --paper-raised-dark: oklch(0.21 0.01 68);
-  --paper-sunken-dark: oklch(0.138 0.007 65);
-  --paper-tint-dark: oklch(0.22 0.025 48);
-  --ink-dark: oklch(0.935 0.008 82);
-  --ink-muted-dark: oklch(0.73 0.01 78);
-  --ink-faint-dark: oklch(0.62 0.01 75);
-  --rule-dark: oklch(0.265 0.01 68);
-  --rule-strong-dark: oklch(0.52 0.015 68);
-  --signal-dark: oklch(0.70 0.155 45);
-  --signal-deep-dark: oklch(0.76 0.145 48);
-  --signal-soft-dark: oklch(0.26 0.055 44);
-  --dock-dark: oklch(0.205 0.01 68);
-  --dock-border-dark: oklch(0.31 0.03 48);
-  --dock-active-dark: oklch(0.29 0.055 46);
-  --secondary-dark: oklch(0.22 0.008 68);
-  --destructive-dark: oklch(0.68 0.18 27);
+  /* Dark palette — Ember Halftone Obsidian (#120806 / #1A0B07 / #FF5A1F / #FF9B3D / #FFE1B8). */
+  --paper-dark: #120806;
+  --paper-raised-dark: #1A0B07;
+  --paper-sunken-dark: #0D0504;
+  --paper-tint-dark: #26110A;
+  --ink-dark: #FFE1B8;
+  --ink-muted-dark: #C9AD8E;
+  --ink-faint-dark: #967B62;
+  --rule-dark: rgba(255, 225, 184, 0.14);
+  --rule-strong-dark: rgba(255, 225, 184, 0.32);
+  --signal-dark: #FF5A1F;
+  --signal-deep-dark: #FF9B3D;
+  --signal-soft-dark: rgba(255, 90, 31, 0.16);
+  --dock-dark: #1A0B07;
+  --dock-border-dark: rgba(255, 155, 61, 0.28);
+  --dock-active-dark: rgba(255, 90, 31, 0.22);
+  --secondary-dark: #220F0A;
+  --destructive-dark: #F87171;
 
-  /* Default fallback assignment (light) */
-  --paper: var(--paper-light);
-  --paper-raised: var(--paper-raised-light);
-  --paper-sunken: var(--paper-sunken-light);
-  --paper-tint: var(--paper-tint-light);
-  --ink: var(--ink-light);
-  --ink-muted: var(--ink-muted-light);
-  --ink-faint: var(--ink-faint-light);
-  --rule: var(--rule-light);
-  --rule-strong: var(--rule-strong-light);
-  --signal: var(--signal-light);
-  --signal-deep: var(--signal-deep-light);
-  --signal-soft: var(--signal-soft-light);
-  --dock: var(--dock-light);
-  --dock-border: var(--dock-border-light);
-  --dock-active: var(--dock-active-light);
-  --secondary: var(--secondary-light);
-  --destructive: var(--destructive-light);
+  /* Default fallback assignment (dark — Ember Halftone Obsidian) */
+  --paper: var(--paper-dark);
+  --paper-raised: var(--paper-raised-dark);
+  --paper-sunken: var(--paper-sunken-dark);
+  --paper-tint: var(--paper-tint-dark);
+  --ink: var(--ink-dark);
+  --ink-muted: var(--ink-muted-dark);
+  --ink-faint: var(--ink-faint-dark);
+  --rule: var(--rule-dark);
+  --rule-strong: var(--rule-strong-dark);
+  --signal: var(--signal-dark);
+  --signal-deep: var(--signal-deep-dark);
+  --signal-soft: var(--signal-soft-dark);
+  --dock: var(--dock-dark);
+  --dock-border: var(--dock-border-dark);
+  --dock-active: var(--dock-active-dark);
+  --secondary: var(--secondary-dark);
+  --destructive: var(--destructive-dark);
   --dock-shadow:
-    0 1px 2px oklch(0.49 0.165 38 / 0.06),
-    0 6px 16px oklch(0.49 0.165 38 / 0.08),
-    0 14px 32px oklch(0.49 0.165 38 / 0.06);
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 10px 24px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(255, 155, 61, 0.08);
 
-  @media (prefers-color-scheme: dark) {
-    &:not(:has(> head > meta[name="color-scheme"][content="light"])) {
-      --paper: var(--paper-dark);
-      --paper-raised: var(--paper-raised-dark);
-      --paper-sunken: var(--paper-sunken-dark);
-      --paper-tint: var(--paper-tint-dark);
-      --ink: var(--ink-dark);
-      --ink-muted: var(--ink-muted-dark);
-      --ink-faint: var(--ink-faint-dark);
-      --rule: var(--rule-dark);
-      --rule-strong: var(--rule-strong-dark);
-      --signal: var(--signal-dark);
-      --signal-deep: var(--signal-deep-dark);
-      --signal-soft: var(--signal-soft-dark);
-      --dock: var(--dock-dark);
-      --dock-border: var(--dock-border-dark);
-      --dock-active: var(--dock-active-dark);
-      --secondary: var(--secondary-dark);
-      --destructive: var(--destructive-dark);
+  @media (prefers-color-scheme: light) {
+    &:not(:has(> head > meta[name="color-scheme"][content="dark"])) {
+      --paper: var(--paper-light);
+      --paper-raised: var(--paper-raised-light);
+      --paper-sunken: var(--paper-sunken-light);
+      --paper-tint: var(--paper-tint-light);
+      --ink: var(--ink-light);
+      --ink-muted: var(--ink-muted-light);
+      --ink-faint: var(--ink-faint-light);
+      --rule: var(--rule-light);
+      --rule-strong: var(--rule-strong-light);
+      --signal: var(--signal-light);
+      --signal-deep: var(--signal-deep-light);
+      --signal-soft: var(--signal-soft-light);
+      --dock: var(--dock-light);
+      --dock-border: var(--dock-border-light);
+      --dock-active: var(--dock-active-light);
+      --secondary: var(--secondary-light);
+      --destructive: var(--destructive-light);
       --dock-shadow:
-        0 2px 4px oklch(0 0 0 / 0.35),
-        0 8px 20px oklch(0 0 0 / 0.45),
-        0 16px 36px oklch(0 0 0 / 0.35);
+        0 1px 2px rgba(217, 68, 15, 0.06),
+        0 6px 16px rgba(26, 11, 7, 0.08),
+        0 14px 32px rgba(26, 11, 7, 0.06);
     }
   }
 
-  &:has(> head > meta[name="color-scheme"][content="dark"]) {
-    --paper: var(--paper-dark);
-    --paper-raised: var(--paper-raised-dark);
-    --paper-sunken: var(--paper-sunken-dark);
-    --paper-tint: var(--paper-tint-dark);
-    --ink: var(--ink-dark);
-    --ink-muted: var(--ink-muted-dark);
-    --ink-faint: var(--ink-faint-dark);
-    --rule: var(--rule-dark);
-    --rule-strong: var(--rule-strong-dark);
-    --signal: var(--signal-dark);
-    --signal-deep: var(--signal-deep-dark);
-    --signal-soft: var(--signal-soft-dark);
-    --dock: var(--dock-dark);
-    --dock-border: var(--dock-border-dark);
-    --dock-active: var(--dock-active-dark);
-    --secondary: var(--secondary-dark);
-    --destructive: var(--destructive-dark);
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    --paper: var(--paper-light);
+    --paper-raised: var(--paper-raised-light);
+    --paper-sunken: var(--paper-sunken-light);
+    --paper-tint: var(--paper-tint-light);
+    --ink: var(--ink-light);
+    --ink-muted: var(--ink-muted-light);
+    --ink-faint: var(--ink-faint-light);
+    --rule: var(--rule-light);
+    --rule-strong: var(--rule-strong-light);
+    --signal: var(--signal-light);
+    --signal-deep: var(--signal-deep-light);
+    --signal-soft: var(--signal-soft-light);
+    --dock: var(--dock-light);
+    --dock-border: var(--dock-border-light);
+    --dock-active: var(--dock-active-light);
+    --secondary: var(--secondary-light);
+    --destructive: var(--destructive-light);
     --dock-shadow:
-      0 2px 4px oklch(0 0 0 / 0.35),
-      0 8px 20px oklch(0 0 0 / 0.45),
-      0 16px 36px oklch(0 0 0 / 0.35);
+      0 1px 2px rgba(217, 68, 15, 0.06),
+      0 6px 16px rgba(26, 11, 7, 0.08),
+      0 14px 32px rgba(26, 11, 7, 0.06);
   }
 
   @supports (color: light-dark(white, black)) {
@@ -272,6 +272,8 @@
 
   body {
     @apply bg-background text-foreground;
+    font-size: 16px;
+    line-height: 1.6;
     text-rendering: optimizeLegibility;
   }
 
@@ -318,24 +320,47 @@
 }
 
 @layer components {
-  /* Display type. Instrument Serif is high-contrast and editorial;
-     it needs a tighter tracking than the body face to sit correctly. */
+  /* Display type. Bricolage Grotesque is bold, architectural, and confident. */
   .font-display {
-    font-family: var(--font-instrument), Georgia, serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 0.98;
+    font-family: var(--font-display-face), var(--font-sans-face), sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.04;
   }
 
-  /* Small caps label — the folio / eyebrow voice of the design.
-     Letter-spaced uppercase at 11px is a print convention, not a UI one. */
+  /* Quiet metadata label — sentence case, readable size, no harsh ALL-CAPS. */
   .label {
     font-family: var(--font-jetbrains), monospace;
-    font-size: 0.6875rem;
-    line-height: 1;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.78rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
     color: var(--ink-faint);
+  }
+
+  /* Seamless hero portrait blend: melts the obsidian studio cutout right into
+     the Ember Halftone canvas with feathered edges and zero box boundary. */
+  .portrait-blend {
+    -webkit-mask-image:
+      radial-gradient(ellipse 72% 82% at 50% 44%, #000 56%, transparent 98%),
+      linear-gradient(to top, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 72% 82% at 50% 44%, #000 56%, transparent 98%),
+      linear-gradient(to top, transparent 0%, #000 22%);
+    mask-composite: intersect;
+    mix-blend-mode: lighten;
+    filter: contrast(1.06) brightness(1.02);
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .portrait-blend {
+    mix-blend-mode: normal;
+    filter: grayscale(1) contrast(1.08);
+    border-radius: 1.75rem;
+  }
+
+  /* Keep light-ink monochrome brand SVGs dark & crisp when light theme is active. */
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .mono-logo {
+    filter: brightness(0.14);
   }
 
   /* Press feedback. Present on every pressable element, per Emil. */
@@ -648,6 +673,66 @@
     .project-list:has(.project-row:hover, .project-row:focus-visible)
       .project-row:not(:hover, :focus-visible) {
       opacity: 0.52;
+    }
+  }
+
+  /* Ember Halftone dot-screen texture — pure CSS, zero media payload. */
+  .halftone-ember {
+    background-image:
+      radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--signal-deep) 52%, transparent) 1.2px, transparent 1.6px),
+      radial-gradient(ellipse 70% 65% at 50% 45%, color-mix(in srgb, var(--signal) 26%, transparent), transparent 72%);
+    background-size: 9px 9px, 100% 100%;
+  }
+
+  .halftone-ember-subtle {
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--signal-deep) 24%, transparent) 1px,
+      transparent 1.3px
+    );
+    background-size: 12px 12px;
+  }
+
+  @keyframes marquee-left {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes marquee-right {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .marquee-viewport {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee-track-left {
+    animation: marquee-left 36s linear infinite;
+  }
+
+  .marquee-track-right {
+    animation: marquee-right 40s linear infinite;
+  }
+
+  .marquee-viewport:hover .marquee-track-left,
+  .marquee-viewport:hover .marquee-track-right {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track-left,
+    .marquee-track-right {
+      animation: none;
     }
   }
 }

@@ -2,18 +2,17 @@ export const site = {
   name: "Oriolowo Mustapha",
   shortName: "Apha",
   role: "Software Engineer",
-  title: "Oriolowo Mustapha — Software Engineer",
+  title: "Oriolowo Mustapha | Software Engineer",
   description:
-    "Backend-focused Software Engineer building secure, scalable web applications and REST APIs with C#/.NET and TypeScript/Node.js. Specialised in Clean Architecture, CQRS, and AI integration.",
+    "Software engineer building reliable backend systems, REST APIs, and full-stack web products with C#/.NET and TypeScript/Node.js. Focused on clean architecture, payments, and applied AI.",
   email: "oriolowomustapha@gmail.com",
   location: "Nigeria",
-  availability: "Mon — Fri",
+  availability: "Mon to Fri",
   available: true,
   yearsExperience: 3,
   resumeUrl: "/Oriolowo_Mustapha_General_Software_Engineer_Resume.pdf",
   whatsapp: "https://wa.me/2347031602720",
-  university:
-    "Federal University of Agriculture, Abeokuta (FUNAAB)",
+  university: "Federal University of Agriculture, Abeokuta (FUNAAB)",
   degree: "Computer Science",
   links: {
     github: "https://github.com/Oriolowo-Mustapha",
@@ -22,108 +21,68 @@ export const site = {
   },
 } as const;
 
-/**
- * Primary navigation. These are real routes, not in-page anchors, so the
- * dock's active state comes from the pathname rather than scroll position.
- * `icon` is a key rather than a component so this stays serialisable and
- * usable from server components.
- */
 export const nav = [
-  { label: "Home", href: "/", icon: "home" },
-  { label: "About", href: "/about", icon: "about" },
-  { label: "Roles", href: "/roles", icon: "roles" },
-  { label: "Say hello", href: "/say-hello", icon: "contact" },
+  { label: "Home", href: "/#top", icon: "home", section: "top" },
+  { label: "Skills", href: "/#skills", icon: "skills", section: "skills" },
+  { label: "Work", href: "/#work", icon: "work", section: "work" },
+  { label: "Hackathons", href: "/#hackathons", icon: "hackathons", section: "hackathons" },
+  { label: "Roles", href: "/#roles", icon: "roles", section: "roles" },
+  { label: "About", href: "/#about", icon: "about", section: "about" },
+  { label: "Contact", href: "/#contact", icon: "contact", section: "contact" },
 ] as const;
 
-/** Rotating titles in the hero. Also shown all at once under reduced motion. */
 export const roleTitles = [
   "Software Engineer",
-  "Backend Developer",
-  "Clean Architecture Practitioner",
-  "AI Integration Engineer",
+  "Backend Systems Engineer",
+  "C# / .NET & TypeScript",
+  "Applied AI Engineer",
 ] as const;
 
 export const bio = [
   {
-    text: "My name is Oriolowo Mustapha. I am a Software Engineer from Nigeria, focused on building secure, scalable systems that stay reliable, maintainable, and useful under real-world constraints.",
-    emphasis: ["Oriolowo Mustapha", "Software Engineer", "Nigeria"],
-    signal: ["secure, scalable systems"],
+    text: "I'm Oriolowo Mustapha, a software engineer in Nigeria focused on systems that hold up under real traffic, strict payment rules, and tight deadlines.",
+    emphasis: ["Oriolowo Mustapha", "software engineer", "Nigeria"],
+    signal: ["hold up under real traffic"],
   },
   {
-    text: "I work across backend architecture, API design, data modeling, background-job workflows, and product-facing interfaces. My core stack includes C#, ASP.NET Core, TypeScript, Node.js, Express, React, PostgreSQL, MySQL, MongoDB, Redis, and queue-based systems like Hangfire and BullMQ. I lean on Clean Architecture, CQRS, and MediatR to keep codebases easy to reason about and easy to change.",
+    text: "Most of my work lives in C#, ASP.NET Core, TypeScript, Node.js, React, Next.js, and PostgreSQL. I design clean APIs, background queues with Hangfire and BullMQ, payment and webhook flows, and practical AI pipelines where deterministic code always makes the final call.",
     emphasis: [
-      "backend architecture",
-      "API design",
-      "data modeling",
-      "background-job workflows",
-      "product-facing interfaces",
       "C#",
       "ASP.NET Core",
       "TypeScript",
       "Node.js",
-      "Express",
       "React",
+      "Next.js",
       "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Redis",
-      "queue-based systems",
       "Hangfire",
       "BullMQ",
-      "Clean Architecture",
-      "CQRS",
-      "MediatR",
     ],
-    signal: ["easy to reason about", "easy to change"],
+    signal: ["deterministic code always makes the final call"],
   },
   {
-    text: "I have shipped systems across fintech, healthtech, agritech, edtech, and AI tooling, from cooperative savings and escrow payments to multi-LLM diagnostics, fact-checking, and skill-assessment platforms. I care about clear engineering decisions, dependable execution, and building software that can grow without becoming difficult to change.",
-    emphasis: [
-      "fintech",
-      "healthtech",
-      "agritech",
-      "edtech",
-      "AI tooling",
-      "cooperative savings",
-      "escrow payments",
-      "multi-LLM diagnostics",
-      "fact-checking",
-      "skill-assessment platforms",
-      "clear engineering decisions",
-    ],
-    signal: ["dependable execution"],
+    text: "Across fintech, healthtech, agritech, edtech, and developer tools, I like clear data models, honest tests, and software that stays easy for the next engineer to ship on.",
+    emphasis: ["fintech", "healthtech", "agritech", "edtech", "developer tools"],
+    signal: ["easy for the next engineer to ship on"],
   },
 ] as const;
 
 export const summary =
-  "Backend-focused Software Engineer with strong full-stack experience, building secure, scalable web applications and REST APIs with TypeScript/Node.js and C# / ASP.NET Core. Specialised in clean architectures and AI/LLM integrations.";
+  "Backend-focused software engineer with full-stack delivery experience in C#/.NET and TypeScript/Node.js, specializing in clean architecture, payment systems, and grounded AI integration.";
 
 export const experience = [
   {
-    role: "Full-Stack & Back End Engineer",
-    org: "T Twins Stitches",
-    kind: "Client · Contract",
-    location: "Lagos, Nigeria (Remote)",
-    start: "Sep 2026",
-    end: "Nov 2026",
+    role: "Software Engineer",
+    org: "Sysbeams / Code Learners Hub",
+    kind: "Intern & Fellow",
+    location: "Abeokuta, Nigeria",
+    start: "Jul 2024",
+    end: "Sep 2026",
     current: false,
     bullets: [
-      "Architected and shipped the production e-commerce and bespoke tailoring platform (www.ttwinsstitches.com and api.ttwinsstitches.com) using .NET 10 Clean Architecture, CQRS with MediatR, PostgreSQL, and a React 19 + TypeScript storefront.",
-      "Engineered HMAC-signed HttpOnly guest identity middleware with automatic cart and wishlist merging on login, atomic size-level stock reservation, and Paystack + bank-transfer checkout with HMAC-SHA512 webhook verification.",
-      "Built serializable-transaction fitting appointment scheduling, VAPID Web Push and background MailKit notifications for admin order/booking alerts, and revenue analytics dashboards.",
+      "Built REST APIs in C#, ASP.NET Core, and PostgreSQL across internal and client platforms, including idempotent fee-disbursement payment modules.",
+      "Designed relational schemas, stored procedures, and LINQ queries backed by multi-tier RBAC, cryptographic verification, and transactional consistency.",
     ],
-    stack: [
-      ".NET 10",
-      "ASP.NET Core",
-      "C#",
-      "PostgreSQL",
-      "EF Core",
-      "MediatR",
-      "React 19",
-      "TypeScript",
-      "Paystack",
-      "Cloudinary",
-    ],
+    stack: ["C#", "ASP.NET Core", "PostgreSQL", "EF Core", "LINQ", "RBAC"],
   },
   {
     role: "Back End Developer",
@@ -134,18 +93,10 @@ export const experience = [
     end: "Feb 2026",
     current: false,
     bullets: [
-      "Designed and built the Resumeefy Jobs Backend, managing the full lifecycle from the initial C# implementation to the current Node.js architecture.",
-      "Utilised Express and Prisma to optimise API performance and database management.",
-      "Implemented BullMQ for reliable message queuing in a fast-paced startup environment.",
+      "Owned the Resumeefy Jobs API from its initial C# and ASP.NET Web API version through the transition to Node.js, Express, and Prisma.",
+      "Added BullMQ background workers, Redis queuing, JWT refresh rotation, and Google OAuth for employer and job-seeker workflows.",
     ],
-    stack: [
-      "JavaScript",
-      "Express.js",
-      "C#",
-      "ASP.NET Web API",
-      "GitHub",
-      "Git",
-    ],
+    stack: ["Node.js", "Express", "Prisma", "BullMQ", "Redis", "C#"],
   },
   {
     role: "Back End Developer",
@@ -156,29 +107,25 @@ export const experience = [
     end: "Dec 2025",
     current: false,
     bullets: [
-      "Designed, developed, and implemented RESTful API endpoints for core application services using C#/Node.js, specifically focusing on all CRUD operations.",
-      "Seamlessly integrated API logic with the underlying PostgreSQL or MongoDB database by utilising the ORM and writing optimised queries.",
+      "Shipped RESTful CRUD services in C# (ASP.NET MVC / Web API) and Node.js (Express) across team sprint deliverables.",
+      "Connected API handlers to PostgreSQL and MongoDB with ORM mapping and optimized read/write queries.",
     ],
-    stack: ["ASP.NET MVC", "ASP.NET Web API", "C#", "Express.js", "JavaScript"],
+    stack: ["ASP.NET Web API", "C#", "Node.js", "Express", "PostgreSQL", "MongoDB"],
   },
 ] as const;
 
-/**
- * Hackathon results, newest first. `projectSlug` links the result to a project
- * page in `projects.ts`; every entry here has a shipping project behind it.
- */
 export const hackathons = [
   {
     event: "10Alytics Global Hackathon 2026",
     organiser: "10Alytics",
-    location: "Global · Virtual",
+    location: "Global, Virtual",
     date: "Dec 2026",
     project: "MedLoop AI",
     projectSlug: "medloop-ai",
-    result: "6th place · Top 11 Finalist",
-    track: "Health Track · UN SDG 12",
+    result: "6th of 394",
+    track: "Top 11 Finalist · Health Track (SDG 12)",
     summary:
-      "Placed 6th overall (70% finale score) as a Top 11 finalist out of 394 registered teams for Team HackForge — building a predictive pharmaceutical expiry and circular redistribution platform calibrated on 10,324 USAID SCMS shipments and 24 geolocated Nigerian health facilities.",
+      "Finished 6th overall with a 70% finale score for Team HackForge. Built a predictive pharmaceutical expiry and circular redistribution system calibrated on 10,324 USAID SCMS shipments and 24 Nigerian health facilities.",
   },
   {
     event: "DevFest Abeokuta Buildathon",
@@ -187,14 +134,14 @@ export const hackathons = [
     date: "Nov 2026",
     project: "FarmHand",
     projectSlug: "farmhand",
-    result: "3rd place",
+    result: "3rd Place",
     track: "Build. Secure. Scale.",
     summary:
-      "Podium finish for Team HackForge: a responsible-AI livestock health platform with source-labelled urgency assessments, veterinary coordination, and server-verified consultation payments.",
+      "Podium finish for Team HackForge with a livestock and poultry health platform combining multilingual voice/photo intake, vet coordination, and server-verified Flutterwave payments.",
   },
   {
     event: "Hacktoberfest Hack Day",
-    organiser: "B54 · MLH season",
+    organiser: "B54 · MLH Season",
     location: "FUNAAB, Abeokuta",
     date: "Oct 2026",
     project: "PatchSignal",
@@ -202,7 +149,7 @@ export const hackathons = [
     result: "Winner",
     track: "Best Open-Source AI Project",
     summary:
-      "One of three winners from fourteen one-day teams, for an AI-assisted bug-reproduction evidence system — AI explains, deterministic rules decide, humans file.",
+      "One of three winning builds out of 14 one-day teams. Turns vague bug reports into executed Vitest runs inside isolated Docker sandboxes with deterministic verdict classification.",
   },
   {
     event: "G-SPARK Summit 1.0 Hackathon",
@@ -211,107 +158,49 @@ export const hackathons = [
     date: "May 2026",
     project: "AgroGuardian AI",
     projectSlug: "agroguardian-ai",
-    result: "2nd runner-up",
-    track: "₦200,000 prize",
+    result: "2nd Runner-up",
+    track: "₦200,000 Prize + ₦100,000 Scholarship",
     summary:
-      "Top-three finish at the Agritech/AI-ML summit hackathon for the climate-smart agriculture platform — climate-risk modelling, AI diagnostics, and carbon MRV.",
+      "Top-three finish at the agritech and AI summit for a climate-smart farming backend with EXIF-verified carbon MRV, soil-aware climate risk modeling, and vision diagnostics.",
   },
 ] as const;
 
-/** One hackathon result row, as rendered on /about. */
 export type HackathonResult = (typeof hackathons)[number];
 
 export const skills = [
   {
     label: "Languages",
-    items: [
-      "C#",
-      "TypeScript",
-      "JavaScript (ES6+)",
-      "SQL",
-      "Python",
-      "HTML5",
-      "CSS3",
-    ],
+    items: ["C#", "TypeScript", "JavaScript (ES6+)", "SQL", "Python", "HTML5", "CSS3"],
   },
   {
     label: "Backend",
     items: [
       "ASP.NET Core Web API (.NET 8 / .NET 10)",
       "Node.js and Express.js (v5)",
-      "Entity Framework Core (code-first migrations) and Mongoose",
+      "Entity Framework Core, Prisma, and Mongoose",
       "MediatR, FluentValidation, AutoMapper",
-      "Passport.js and Multer",
-      "REST API design, documented with Swagger/OpenAPI, NSwag, and Scalar",
+      "REST APIs documented with Swagger, OpenAPI, NSwag, and Scalar",
     ],
   },
   {
-    label: "Architecture and patterns",
+    label: "Architecture",
     items: [
-      "Clean (Onion) Architecture, CQRS, Domain-Driven Design",
-      "Repository and Unit of Work",
-      "Transactional Outbox, idempotent transactions",
-      "Multi-tenant design, role-based access control",
-      "Webhook design",
-      "Background job processing (Hangfire, BullMQ, MassTransit, hosted workers)",
-      "LLM fallback routing, exponential backoff, circuit breakers",
+      "Clean Architecture, CQRS, Domain-Driven Design",
+      "Transactional Outbox and idempotent transactions",
+      "Multi-tenant design, RBAC, HMAC webhooks",
+      "Background queues with Hangfire and BullMQ",
     ],
   },
   {
-    label: "Databases",
-    items: [
-      "PostgreSQL, MongoDB, Redis, SQL Server, MySQL",
-      "Schema design, stored procedures, LINQ",
-    ],
+    label: "Data",
+    items: ["PostgreSQL", "MongoDB", "Redis", "SQL Server", "MySQL", "Supabase"],
   },
   {
     label: "Frontend",
-    items: [
-      "React 19, Vite, React Router v7",
-      "TanStack Query, Zustand",
-      "Tailwind CSS v4, Framer Motion, Radix UI, Lucide",
-      "React Hook Form with Zod, Axios interceptors",
-      "Responsive design and gamified, neumorphic UI",
-    ],
+    items: ["React 19", "Next.js 16", "Vite", "TanStack Query", "Zustand", "Tailwind CSS v4", "Framer Motion"],
   },
   {
-    label: "Payments and fintech",
-    items: [
-      "Paystack, Nomba, ALATPay, Monnify",
-      "HMAC webhook verification, virtual accounts, payouts, refunds, reversals",
-      "Ledger accounting, reconciliation, escrow flows, BVN/KYC",
-    ],
-  },
-  {
-    label: "AI and LLM engineering",
-    items: [
-      "OpenAI (GPT-4o, GPT-4o-mini), Google Gemini, Groq, OpenRouter",
-      "Multimodal and vision pipelines",
-      "Structured outputs with Zod and JSON repair",
-      "Prompt design and AI-generated assessments",
-      "SerpAPI and the YouTube Data API",
-    ],
-  },
-  {
-    label: "Code execution",
-    items: [
-      "Judge0 sandbox, language-specific test harnesses for 6 languages",
-    ],
-  },
-  {
-    label: "Authentication and security",
-    items: [
-      "JWT with refresh-token rotation, Google OAuth 2.0, BCrypt, PBKDF2, HMAC signature verification, EXIF GPS/timestamp verification",
-    ],
-  },
-  {
-    label: "Cloud, DevOps and testing",
-    items: [
-      "Azure (App Service, Virtual Machines, Application Insights), Railway, Vercel",
-      "Docker (multi-stage builds)",
-      "Git and GitHub Actions (CI, CodeQL, Dependabot, branch protection)",
-      "Serilog and Winston logging",
-      "xUnit (unit, domain, integration), Postman",
-    ],
+    label: "Cloud & Testing",
+    items: ["Azure", "Vultr", "Docker", "Railway", "Vercel", "GitHub Actions", "xUnit", "Playwright", "Vitest"],
   },
 ] as const;

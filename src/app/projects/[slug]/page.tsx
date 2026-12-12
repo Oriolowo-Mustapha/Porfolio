@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Code2, ExternalLink } from "lucide-react";
 
-import { Label, Rule } from "@/components/primitives";
+import { Rule } from "@/components/primitives";
+import { ProjectFrame } from "@/components/project-frame";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { getProject, projects } from "@/lib/projects";
+import { cn } from "@/lib/utils";
 
-/** A section heading inside the brief: display-serif title with a hairline. */
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-baseline gap-4">
-      <h2 className="font-display text-3xl">{children}</h2>
+      <h2 className="font-display text-3xl font-bold text-ink">{children}</h2>
       <Rule className="mb-1.5 flex-1" />
     </div>
   );
 }
 
-/** Pre-renders every project at build time. */
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -37,7 +36,7 @@ export async function generateMetadata({
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
       type: "article",
-      title: `${project.title} — ${project.category}`,
+      title: `${project.title} | ${project.category}`,
       description: project.description,
       url: `/projects/${project.slug}`,
     },
@@ -61,131 +60,137 @@ export default async function ProjectPage({
   const next = projects[(index + 1) % projects.length];
 
   const links = [
-    project.demoUrl && { label: "Live demo", href: project.demoUrl },
-    project.frontendUrl && { label: "Frontend", href: project.frontendUrl },
-    project.backendUrl && { label: "Backend", href: project.backendUrl },
-  ].filter(Boolean) as { label: string; href: string }[];
+    project.demoUrl && { label: "Live site", href: project.demoUrl, icon: "live" },
+    project.frontendUrl && { label: "Frontend repo", href: project.frontendUrl, icon: "code" },
+    project.backendUrl && { label: "Source code", href: project.backendUrl, icon: "code" },
+  ].filter(Boolean) as { label: string; href: string; icon: "live" | "code" }[];
 
   return (
     <article className="border-b border-rule">
       <div className="mx-auto max-w-[1200px] px-5 py-12 sm:px-8 sm:py-16">
         <Link
-          href="/projects"
-          className="label reveal group inline-flex items-center gap-1.5 text-ink-muted hover:text-ink"
+          href="/#work"
+          className="group inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-ink"
         >
           <ArrowLeft
-            className="size-3 transition-transform duration-200 ease-out-expo group-hover:-translate-x-0.5"
+            className="size-4 transition-transform duration-200 ease-out-expo group-hover:-translate-x-0.5"
             aria-hidden
           />
-          All projects
+          Back to selected work
         </Link>
 
         <header className="mt-8">
-          <Label className="reveal reveal-delay-1 text-signal">{project.category}</Label>
-          <h1 className="font-display mt-4 text-[clamp(2.5rem,7vw,4.5rem)]">
-            <span className="line-mask">
-              <span className="line-rise">
-                {project.title}
-                <span className="text-signal">.</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {project.kind ? (
+              <span
+                className={cn(
+                  "rounded-full border px-3 py-1 text-xs font-semibold",
+                  project.kind === "Hackathon"
+                    ? "border-signal/50 bg-signal-soft text-signal"
+                    : "border-signal-deep/45 bg-paper-tint text-signal-deep",
+                )}
+              >
+                {project.kind}
               </span>
+            ) : null}
+            <span className="text-sm font-medium text-ink-muted">
+              {project.hackathonName ?? project.category}
             </span>
+          </div>
+
+          <h1 className="font-display mt-4 text-4xl font-bold text-ink sm:text-6xl">
+            {project.title}
           </h1>
-          <p className="reveal reveal-delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">
             {project.description}
           </p>
         </header>
 
-        {project.image ? (
-          <div className="shutter-frame relative mt-12 aspect-16/7 w-full rounded-sm border border-rule bg-paper-raised">
-            <Image
-              src={project.image}
-              alt={`${project.title} interface`}
-              fill
-              priority
-              sizes="(min-width: 1200px) 1200px, 92vw"
-              className="shutter-img object-cover object-top"
-            />
-          </div>
-        ) : null}
+        <div className="mt-10">
+          <ProjectFrame
+            project={project}
+            priority
+            aspectClass="aspect-[16/9] sm:aspect-[16/7.5]"
+          />
+        </div>
 
         {links.length ? (
-          <div className="reveal reveal-delay-3 mt-10 flex flex-wrap gap-x-6 gap-y-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             {links.map((l) => (
               <a
                 key={l.label}
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pressable group inline-flex items-center gap-1.5 text-sm"
+                className={cn(
+                  "pressable inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors",
+                  l.icon === "live"
+                    ? "bg-signal text-paper hover:bg-signal-deep"
+                    : "border border-rule-strong/60 bg-paper-raised text-ink hover:border-signal hover:text-signal",
+                )}
               >
-                <span className="link-underline">{l.label}</span>
-                <ArrowUpRight
-                  className="size-3.5 text-ink-faint transition-transform duration-200 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden
-                />
+                {l.icon === "live" ? (
+                  <ExternalLink className="size-4" aria-hidden />
+                ) : (
+                  <Code2 className="size-4" aria-hidden />
+                )}
+                {l.label}
               </a>
             ))}
-            {project.backendOnly ? (
-              <span className="label self-center rounded-sm border border-rule px-2 py-1">
-                Backend only
-              </span>
-            ) : null}
           </div>
         ) : null}
 
         <Rule className="mt-14" />
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+        <div className="mt-14 grid gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
           <div>
             <ScrollReveal>
-              <SubHeading>The brief</SubHeading>
-              <p className="mt-8 max-w-[68ch] text-lg leading-relaxed text-ink-muted">
+              <SubHeading>Overview</SubHeading>
+              <p className="mt-6 max-w-[68ch] text-lg leading-relaxed text-ink-muted">
                 {project.longDescription}
               </p>
             </ScrollReveal>
 
-            <div className="scroll-settle mt-16">
+            <div className="mt-14">
               <ScrollReveal>
-                <SubHeading>Capabilities</SubHeading>
+                <SubHeading>Key architecture chapters</SubHeading>
               </ScrollReveal>
-              <dl className="mt-8 divide-y divide-rule border-y border-rule">
+              <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                 {project.modules.map((m, i) => (
-                  <ScrollReveal
+                  <div
                     key={m.title}
-                    delay={Math.min(i * 45, 180)}
-                    className="grid gap-2 py-6 sm:grid-cols-[14rem_1fr] sm:gap-8"
+                    className="rounded-2xl border border-rule bg-paper-raised p-5"
                   >
-                    <dt className="flex items-baseline gap-3">
-                      <span className="label tabular-nums text-signal">
+                    <dt className="flex items-baseline gap-2.5">
+                      <span className="font-mono text-xs font-semibold tabular-nums text-signal">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-display text-xl">{m.title}</span>
+                      <span className="font-display text-lg font-semibold text-ink">
+                        {m.title}
+                      </span>
                     </dt>
-                    <dd className="text-ink-muted">{m.detail}</dd>
-                  </ScrollReveal>
+                    <dd className="mt-2 text-sm leading-relaxed text-ink-muted">
+                      {m.detail}
+                    </dd>
+                  </div>
                 ))}
               </dl>
             </div>
           </div>
 
           <aside>
-            <div className="lg:sticky lg:top-24 rounded-sm border border-rule bg-paper-sunken/55 p-6">
-              <h2 className="label">Stack</h2>
-              <ul className="mt-5 flex flex-wrap gap-2">
+            <div className="rounded-3xl border border-rule bg-paper-raised p-6 lg:sticky lg:top-24">
+              <h2 className="text-sm font-semibold text-ink">Full stack</h2>
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {project.stack.map((s) => (
                   <li
                     key={s}
-                    className="rounded-sm border border-rule bg-paper-raised px-2.5 py-1.5 font-mono text-xs text-ink-muted"
+                    className="rounded-lg border border-rule bg-paper-sunken px-3 py-1.5 font-mono text-xs text-ink-muted"
                   >
                     {s}
                   </li>
                 ))}
               </ul>
-
-              <Rule className="my-8" />
-
-              <h2 className="label">Filed under</h2>
-              <p className="mt-3 text-sm text-ink-muted">{project.category}</p>
             </div>
           </aside>
         </div>
@@ -194,11 +199,11 @@ export default async function ProjectPage({
           href={`/projects/${next.slug}`}
           className="lift group mt-20 block border-t border-rule pt-8"
         >
-          <span className="label">Next project</span>
-          <span className="font-display mt-3 block text-3xl transition-colors duration-150 group-hover:text-signal sm:text-4xl">
+          <span className="text-xs font-medium text-ink-faint">Next project</span>
+          <span className="font-display mt-2 block text-3xl font-bold text-ink transition-colors duration-150 group-hover:text-signal sm:text-4xl">
             {next.title}
             <ArrowUpRight
-              className="ml-2 inline size-5 align-middle transition-transform duration-200 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="ml-2 inline size-6 align-middle transition-transform duration-200 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden
             />
           </span>
