@@ -2,8 +2,7 @@ import Image from "next/image";
 
 import { AnimatedStat } from "@/components/animated-stat";
 import { ScrollReveal } from "@/components/scroll-reveal";
-import { projects } from "@/lib/projects";
-import { bio, hackathons, site } from "@/lib/site";
+import { site, bio } from "@/lib/site";
 
 function Prose({
   text,
@@ -95,13 +94,13 @@ export function AboutSection() {
                 delayMs={120}
               />
               <AnimatedStat
-                value={String(projects.length).padStart(2, "0")}
-                label="Total projects"
+                value="20+"
+                label="Projects shipped"
                 delayMs={200}
               />
               <AnimatedStat
-                value={String(hackathons.length).padStart(2, "0")}
-                label="Hackathons"
+                value="3x"
+                label="Hackathon winner"
                 delayMs={280}
               />
               <div className="flex flex-col gap-1.5">

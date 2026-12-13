@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 
 import { CommandPalette } from "@/components/command-palette";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { Footer } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { BottomNavBar } from "@/components/ui/bottom-nav-bar";
@@ -103,6 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <ScrollProgress />
         <SiteHeader />
         <div className="xl:hidden">
           <BottomNavBar variant="icons" stickyBottom />

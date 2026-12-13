@@ -11,6 +11,7 @@ import {
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 
 import { ProjectFrame } from "@/components/project-frame";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { showcaseProjects, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -158,7 +159,7 @@ export function WorkShowcase({
       }}
     >
       <div className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <ScrollReveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs font-medium text-signal">
               Featured builds
@@ -202,10 +203,10 @@ export function WorkShowcase({
               </button>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Stacked editorial folio deck */}
-        <div className="relative mt-12 pb-8 pt-2">
+        <ScrollReveal delay={90} className="relative mt-12 pb-8 pt-2">
           {/* Peeking book pages behind the active spread */}
           <div
             aria-hidden
@@ -224,7 +225,7 @@ export function WorkShowcase({
               onOpenCaseStudy={onOpenCaseStudy}
             />
           </AnimatePresence>
-        </div>
+        </ScrollReveal>
 
         {/* Subtle chapter selector dots / titles */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:justify-start">

@@ -131,8 +131,8 @@ export function HackathonsSection({
             Hackathons
           </h2>
           <p className="mt-3 max-w-xl text-base text-ink-muted sm:text-lg">
-            Four builds shipped under tight competition clocks, from global
-            finalists to category wins.
+            Selected competition highlights from hackathons I have shipped in,
+            spanning global finalists, podium finishes, and category wins.
           </p>
         </ScrollReveal>
 

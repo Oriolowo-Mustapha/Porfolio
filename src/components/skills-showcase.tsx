@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { cn } from "@/lib/utils";
 
 type SkillItem = {
@@ -197,6 +198,71 @@ const SKILLS: readonly SkillItem[] = [
     shipped:
       "Automated build pipelines, PR workflows, CodeQL scans, and repository architecture across all projects.",
   },
+  {
+    id: "git",
+    name: "Git",
+    role: "Version control",
+    logo: "/skills/git.svg",
+    shipped:
+      "Branch workflows, clean commit history, rebase hygiene, and team collaboration across solo and hackathon repos.",
+  },
+  {
+    id: "mysql",
+    name: "MySQL",
+    role: "Relational SQL",
+    logo: "/skills/mysql.svg",
+    shipped:
+      "Relational schema design, indexing, stored procedures, and transactional data modeling.",
+  },
+  {
+    id: "vite",
+    name: "Vite",
+    role: "Fast bundling",
+    logo: "/skills/vite.svg",
+    shipped:
+      "Powers the fast React 19 + TypeScript storefronts for T Twins Stitches and AgroGuardian AI.",
+  },
+  {
+    id: "vitest",
+    name: "Vitest",
+    role: "Unit & runner tests",
+    logo: "/skills/vitest.svg",
+    shipped:
+      "Executes isolated candidate reproduction tests inside PatchSignal's Docker sandbox runner.",
+  },
+  {
+    id: "swagger",
+    name: "Swagger",
+    role: "OpenAPI docs",
+    logo: "/skills/swagger.svg",
+    shipped:
+      "Interactive API contracts across MedLoop AI, InstaSafe, AjoCore, Skill-Matrix 2.0, and Resumeefy.",
+  },
+  {
+    id: "railway",
+    name: "Railway",
+    role: "API hosting",
+    logo: "/skills/railway.svg",
+    mono: true,
+    shipped:
+      "Containerized production hosting for T Twins Stitches API, AjoCore, and background workers.",
+  },
+  {
+    id: "cloudinary",
+    name: "Cloudinary",
+    role: "Media pipelines",
+    logo: "/skills/cloudinary.svg",
+    shipped:
+      "Secure image uploads and optimization for T Twins Stitches, PatchSignal, VeriLens, and AgroGuardian AI.",
+  },
+  {
+    id: "postman",
+    name: "Postman",
+    role: "API verification",
+    logo: "/skills/postman.svg",
+    shipped:
+      "Endpoint collections, webhook replay testing, and auth-flow verification before production deploys.",
+  },
 ];
 
 function SkillTile({
@@ -246,8 +312,8 @@ function SkillTile({
 export function SkillsShowcase() {
   const [selected, setSelected] = useState<SkillItem>(SKILLS[1]); // .NET 10 default
 
-  const rowA = SKILLS.slice(0, 11);
-  const rowB = SKILLS.slice(11);
+  const rowA = SKILLS.slice(0, 15);
+  const rowB = SKILLS.slice(15);
 
   return (
     <section
@@ -261,7 +327,7 @@ export function SkillsShowcase() {
       />
 
       <div className="relative py-20 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <ScrollReveal className="mx-auto max-w-[1200px] px-5 sm:px-8">
           <p className="font-mono text-xs font-medium text-signal">
             Core toolkit
           </p>
@@ -275,7 +341,7 @@ export function SkillsShowcase() {
             Tap any logo to see where I have shipped it in production or
             competitions.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Full-bleed dual-row opposite-direction kinetic logo tracks */}
         <div className="mt-12 space-y-4">
@@ -307,7 +373,7 @@ export function SkillsShowcase() {
         </div>
 
         {/* Interactive detail spotlight bar */}
-        <div className="mx-auto mt-10 max-w-[1200px] px-5 sm:px-8">
+        <ScrollReveal delay={80} className="mx-auto mt-10 max-w-[1200px] px-5 sm:px-8">
           <div className="overflow-hidden rounded-3xl border border-rule bg-paper-raised/90 p-6 sm:p-8">
             <AnimatePresence mode="wait">
               <motion.div
@@ -347,7 +413,7 @@ export function SkillsShowcase() {
               </motion.div>
             </AnimatePresence>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

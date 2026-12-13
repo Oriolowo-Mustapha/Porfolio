@@ -337,8 +337,16 @@
     color: var(--ink-faint);
   }
 
-  /* Seamless hero portrait blend: melts the obsidian studio cutout right into
-     the Ember Halftone canvas with feathered edges and zero box boundary. */
+  /* Seamless hero portrait blend: dark mode melts #120806 cutout with
+     `mix-blend-mode: lighten`; light mode melts pure-white studio headshot
+     into warm parchment #FFF6EA with `mix-blend-mode: multiply`. */
+  .hero-portrait-dark {
+    display: block;
+  }
+  .hero-portrait-light {
+    display: none;
+  }
+
   .portrait-blend {
     -webkit-mask-image:
       radial-gradient(ellipse 72% 82% at 50% 44%, #000 56%, transparent 98%),
@@ -352,10 +360,24 @@
     filter: contrast(1.06) brightness(1.02);
   }
 
-  :root:has(> head > meta[name="color-scheme"][content="light"]) .portrait-blend {
-    mix-blend-mode: normal;
-    filter: grayscale(1) contrast(1.08);
-    border-radius: 1.75rem;
+  .portrait-blend-light {
+    -webkit-mask-image:
+      radial-gradient(ellipse 74% 84% at 50% 44%, #000 58%, transparent 98%),
+      linear-gradient(to top, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      radial-gradient(ellipse 74% 84% at 50% 44%, #000 58%, transparent 98%),
+      linear-gradient(to top, transparent 0%, #000 22%);
+    mask-composite: intersect;
+    mix-blend-mode: multiply;
+    filter: grayscale(1) contrast(1.16) brightness(1.06);
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .hero-portrait-dark {
+    display: none;
+  }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) .hero-portrait-light {
+    display: block;
   }
 
   /* Keep light-ink monochrome brand SVGs dark & crisp when light theme is active. */

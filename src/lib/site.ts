@@ -40,12 +40,17 @@ export const roleTitles = [
 
 export const bio = [
   {
-    text: "I'm Oriolowo Mustapha, a software engineer in Nigeria focused on systems that hold up under real traffic, strict payment rules, and tight deadlines.",
+    text: "I'm Oriolowo Mustapha, a software engineer in Nigeria who builds backends and full-stack products meant to survive real traffic, strict money rules, and tight shipping windows.",
     emphasis: ["Oriolowo Mustapha", "software engineer", "Nigeria"],
-    signal: ["hold up under real traffic"],
+    signal: ["survive real traffic"],
   },
   {
-    text: "Most of my work lives in C#, ASP.NET Core, TypeScript, Node.js, React, Next.js, and PostgreSQL. I design clean APIs, background queues with Hangfire and BullMQ, payment and webhook flows, and practical AI pipelines where deterministic code always makes the final call.",
+    text: "I'm a 3x hackathon winner with 20+ shipped projects across fintech, healthtech, agritech, edtech, and developer tools, alongside client contract work taking products from schema design straight to production.",
+    emphasis: ["fintech", "healthtech", "agritech", "edtech", "developer tools", "client contract work"],
+    signal: ["3x hackathon winner", "20+ shipped projects"],
+  },
+  {
+    text: "My daily stack centers on C#, ASP.NET Core, TypeScript, Node.js, React, Next.js, and PostgreSQL. I lean on clean architecture, background queues with Hangfire and BullMQ, signed webhooks, and applied AI where deterministic code always makes the final call.",
     emphasis: [
       "C#",
       "ASP.NET Core",
@@ -58,11 +63,6 @@ export const bio = [
       "BullMQ",
     ],
     signal: ["deterministic code always makes the final call"],
-  },
-  {
-    text: "Across fintech, healthtech, agritech, edtech, and developer tools, I like clear data models, honest tests, and software that stays easy for the next engineer to ship on.",
-    emphasis: ["fintech", "healthtech", "agritech", "edtech", "developer tools"],
-    signal: ["easy for the next engineer to ship on"],
   },
 ] as const;
 

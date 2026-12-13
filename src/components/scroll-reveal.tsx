@@ -1,87 +1,48 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
-type ScrollRevealTag = "div" | "section" | "li" | "article";
+type Tag = "div" | "li" | "section" | "article";
 
 /**
- * Progressive-enhancement viewport reveal for below-the-fold sections and
- * list items. Renders visible on SSR and under `prefers-reduced-motion`;
- * client-side marks off-screen items `pending` and transitions them to
- * `visible` once when scrolled into view.
+ * Scroll-linked fade-in / fade-out reveal wrapper powered by Framer Motion.
+ * Elements smoothly fade and settle in as they enter the viewport and gently
+ * fade out when scrolled away (`viewport={{ once: false }}`).
  */
 export function ScrollReveal({
-  children,
-  className,
+  as = "div",
   delay = 0,
-  as: Tag = "div",
+  className = "",
+  children,
 }: {
-  children: ReactNode;
-  className?: string;
+  as?: Tag;
   delay?: number;
-  as?: ScrollRevealTag;
+  className?: string;
+  children: ReactNode;
 }) {
-  const ref = useRef<HTMLDivElement & HTMLElement & HTMLLIElement>(null);
+  const reduce = useReducedMotion();
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+  if (reduce) {
+    const StaticTag = as;
+    return <StaticTag className={className}>{children}</StaticTag>;
+  }
 
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (mq.matches || !("IntersectionObserver" in window)) {
-      el.dataset.scrollReveal = "idle";
-      return;
-    }
-
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      el.dataset.scrollReveal = "visible";
-      return;
-    }
-
-    el.dataset.scrollReveal = "pending";
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            el.dataset.scrollReveal = "visible";
-            observer.unobserve(el);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-    );
-
-    observer.observe(el);
-
-    const handleMotionChange = () => {
-      if (mq.matches) {
-        el.dataset.scrollReveal = "idle";
-        observer.disconnect();
-      }
-    };
-
-    mq.addEventListener("change", handleMotionChange);
-
-    return () => {
-      observer.disconnect();
-      mq.removeEventListener("change", handleMotionChange);
-    };
-  }, []);
-
-  const style = delay
-    ? ({ "--reveal-delay": `${delay}ms` } as CSSProperties)
-    : undefined;
+  const Component = motion[as];
 
   return (
-    <Tag
-      ref={ref}
-      data-scroll-reveal="idle"
-      style={style}
+    <Component
+      initial={{ opacity: 0, y: 22, filter: "blur(3px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: false, amount: 0.12 }}
+      transition={{
+        duration: 0.55,
+        delay: delay / 1000,
+        ease: [0.16, 1, 0.3, 1],
+      }}
       className={className}
     >
       {children}
-    </Tag>
+    </Component>
   );
 }

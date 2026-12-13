@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
 import { sendMessage, type ContactState } from "@/app/actions/contact";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { SocialLink, socialLinks } from "@/components/social-icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -202,9 +203,11 @@ export function Contact() {
 
 export function ContactSection() {
   return (
-    <div id="contact" className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
-      <p className="mb-2 font-mono text-xs font-medium text-signal">Contact</p>
-      <Contact />
-    </div>
+    <ScrollReveal className="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 sm:py-24">
+      <div id="contact">
+        <p className="mb-2 font-mono text-xs font-medium text-signal">Contact</p>
+        <Contact />
+      </div>
+    </ScrollReveal>
   );
 }

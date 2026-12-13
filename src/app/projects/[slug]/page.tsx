@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, Code2, ExternalLink } from "lucide-react";
 
 import { Rule } from "@/components/primitives";
 import { ProjectFrame } from "@/components/project-frame";
+import { RichOverview } from "@/components/rich-overview";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { getProject, projects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -146,9 +147,9 @@ export default async function ProjectPage({
           <div>
             <ScrollReveal>
               <SubHeading>Overview</SubHeading>
-              <p className="mt-6 max-w-[68ch] text-lg leading-relaxed text-ink-muted">
-                {project.longDescription}
-              </p>
+              <div className="mt-6 max-w-[68ch]">
+                <RichOverview project={project} />
+              </div>
             </ScrollReveal>
 
             <div className="mt-14">

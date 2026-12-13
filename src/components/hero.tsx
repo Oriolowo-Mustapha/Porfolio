@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
+import { HeroMotion } from "@/components/hero-motion";
+import { LiveTime } from "@/components/live-time";
 import { RolesRotator } from "@/components/roles-rotator";
 import { site } from "@/lib/site";
 
@@ -31,7 +33,12 @@ export function Hero() {
 
       <div className="relative mx-auto flex max-w-[1200px] flex-col gap-8 px-5 pb-16 pt-6 sm:px-8 sm:pb-24 sm:pt-10 lg:grid lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-12 lg:py-20">
         {/* Seamless blended B&W portrait: above intro on mobile, right on desktop */}
-        <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+        <HeroMotion
+          delay={0.14}
+          y={24}
+          scale={0.96}
+          className="order-1 flex justify-center lg:order-2 lg:justify-end"
+        >
           <div className="relative aspect-[3/4] w-72 sm:w-80 lg:w-[27rem] xl:w-[30rem]">
             <Image
               src="/portrait-cutout.jpg"
@@ -40,19 +47,31 @@ export function Hero() {
               priority
               quality={95}
               sizes="(min-width: 1280px) 30rem, (min-width: 1024px) 27rem, (min-width: 640px) 20rem, 18rem"
-              className="portrait-blend object-cover object-top"
+              className="hero-portrait-dark portrait-blend object-cover object-top"
+            />
+            <Image
+              src="/headshot.jpeg"
+              alt="Oriolowo Mustapha"
+              fill
+              priority
+              quality={95}
+              sizes="(min-width: 1280px) 30rem, (min-width: 1024px) 27rem, (min-width: 640px) 20rem, 18rem"
+              className="hero-portrait-light portrait-blend-light scale-[1.08] object-cover object-[50%_18%]"
             />
           </div>
-        </div>
+        </HeroMotion>
 
         {/* Bold, readable intro copy and primary actions */}
-        <div className="order-2 flex flex-col items-start lg:order-1">
-          <p className="reveal reveal-delay-1 inline-flex items-center gap-2 rounded-full border border-rule bg-paper-raised/70 px-3.5 py-1.5 text-sm font-medium text-ink-muted">
-            <span
-              aria-hidden
-              className="size-2 rounded-full bg-signal"
-            />
-            Available for backend and full-stack roles
+        <HeroMotion delay={0.04} y={18} className="order-2 flex flex-col items-start lg:order-1">
+          <p className="reveal reveal-delay-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm text-ink-muted">
+            <span aria-hidden className="h-[2px] w-7 bg-signal" />
+            <span className="text-ink">Nigeria</span>
+            <span aria-hidden className="text-rule-strong">/</span>
+            <LiveTime />
+            <span aria-hidden className="text-rule-strong">/</span>
+            <a href="#contact" className="link-underline text-signal">
+              Open to work
+            </a>
           </p>
 
           <h1
@@ -117,7 +136,7 @@ export function Hero() {
               <ArrowUpRight className="size-4" aria-hidden />
             </a>
           </div>
-        </div>
+        </HeroMotion>
       </div>
     </section>
   );

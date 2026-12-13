@@ -181,7 +181,7 @@ export const projects = [
     category: "E-Commerce",
     kind: "Contract",
     coreStack: [".NET 10", "React 19", "PostgreSQL", "Paystack"],
-    image: "/ttwinsstitches.jpg",
+    image: "/ttwinsstitches-hd.png",
     description:
       "Production storefront and booking API for a Lagos tailoring house, featuring guest cart merging, stock reservation, and Paystack checkout.",
     longDescription:
@@ -531,10 +531,12 @@ export const projects = [
   {
     slug: "ajocore",
     title: "AjoCore",
-    category: "Fintech · Full-stack",
-    image: "/Ajocore.webp",
+    category: "Fintech",
+    kind: "Hackathon",
+    coreStack: [".NET 10", "PostgreSQL", "Hangfire", "Nomba API"],
+    image: "/ajocore-hd.png",
     description:
-      "Production-grade fintech backend that digitises Ajo, Esusu, and Adashe cooperative savings with automated virtual accounts, real-time webhook contribution tracking, and scheduled payout disbursement.",
+      "Digitises cooperative Ajo, Esusu, and Adashe savings with dedicated virtual accounts, webhook contribution tracking, and automated payouts.",
     longDescription:
       "AjoCore modernises informal cooperative savings with a secure, transparent, and automated REST API. It supports ROSCA, ASCA, and personal saving cycles, automated Nomba virtual-account provisioning, HMAC-verified webhook contribution recording, idempotent payouts, and role-specific financial dashboards. The backend uses Clean Architecture across Domain, Application, Infrastructure, Persistence, and API layers, with CQRS via MediatR, FluentValidation, AutoMapper, Entity Framework Core with PostgreSQL, Hangfire, Serilog, Docker, Railway hosting, and a Vercel frontend.",
     stack: [
@@ -844,9 +846,11 @@ export const projects = [
     slug: "instasafe",
     title: "InstaSafe",
     category: "Fintech · Escrow",
-    image: "/Instasafe.png",
+    kind: "Hackathon",
+    coreStack: [".NET 10", "Paystack", "OpenWA", "Azure"],
+    image: "/instasafe-hd.png",
     description:
-      "Production escrow backend for Nigerian social commerce. It secures buyer payments, automates vendor and rider payouts, and powers an AI-driven WhatsApp ordering chatbot on Azure infrastructure.",
+      "Escrow backend for Nigerian social commerce holding buyer funds safely until OTP delivery, backed by a Groq WhatsApp ordering bot.",
     longDescription:
       "InstaSafe is a production-grade escrow API for vendors selling over WhatsApp and Instagram. It holds buyer funds after successful Paystack payments, releases them after OTP- or rider-verified delivery, and manages disputes, refunds, and automated payouts end to end. I designed and built the backend from scratch with .NET 10 and ASP.NET Core using Clean Architecture, CQRS with MediatR, FluentValidation, AutoMapper, Entity Framework Core with PostgreSQL, and 222 passing unit, domain, and integration tests. The system integrates Paystack, OpenWA WhatsApp, Groq AI, and Brevo, and is deployed to Azure App Service with a self-hosted OpenWA gateway on an Azure virtual machine.",
     stack: [
@@ -938,7 +942,7 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-/** Curated homepage showcase: all 5 hackathon builds + T Twins Stitches contract. */
+/** Curated homepage showcase: hackathon builds + T Twins Stitches contract. */
 export const showcaseSlugs = [
   "medloop-ai",
   "ttwins-stitches",
@@ -946,6 +950,8 @@ export const showcaseSlugs = [
   "patchsignal",
   "farmhand",
   "agroguardian-ai",
+  "ajocore",
+  "instasafe",
 ] as const satisfies readonly ProjectSlug[];
 
 export const showcaseProjects: readonly Project[] = showcaseSlugs.flatMap(
