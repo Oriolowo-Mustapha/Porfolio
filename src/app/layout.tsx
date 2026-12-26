@@ -38,7 +38,7 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aphabase.dev"),
+  metadataBase: new URL("https://oriolowomustapha.me"),
   title: {
     default: `${site.name} | ${site.role}`,
     template: `%s | ${site.name}`,

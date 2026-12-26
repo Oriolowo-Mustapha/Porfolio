@@ -185,7 +185,7 @@ export const projects = [
     description:
       "Production storefront and booking API for a Lagos tailoring house, featuring guest cart merging, stock reservation, and Paystack checkout.",
     longDescription:
-      "Commissioned for Lagos-based luxury tailoring house T Twins Stitches, this full-stack commerce and booking platform powers catalogue browsing, variant-aware carts and wishlists, bespoke garment customisation, checkout, and studio fitting appointments. The backend is a .NET 10 Clean Architecture API at api.ttwinsstitches.com using CQRS with MediatR, FluentValidation, AutoMapper, and Entity Framework Core with PostgreSQL, paired with a React 19, TypeScript, Vite, Zustand, and Tailwind CSS v4 storefront at www.ttwinsstitches.com. Authentication runs entirely through SameSite=Strict HttpOnly cookies with 60-second grace-window refresh-token rotation and theft detection, while anonymous shoppers receive an HMAC-signed guest_id cookie that merges their cart and wishlist into their account on login.",
+      "Commissioned for Lagos-based luxury tailoring house T Twins Stitches, this full-stack commerce and booking platform powers catalogue browsing, variant-aware carts and wishlists, bespoke garment customisation, checkout, and studio fitting appointments. The backend is a .NET 10 Clean Architecture API using CQRS with MediatR, FluentValidation, AutoMapper, and Entity Framework Core with PostgreSQL, paired with a React 19, TypeScript, Vite, Zustand, and Tailwind CSS v4 storefront at www.ttwinsstitches.com. Authentication runs entirely through SameSite=Strict HttpOnly cookies with 60-second grace-window refresh-token rotation and theft detection, while anonymous shoppers receive an HMAC-signed guest_id cookie that merges their cart and wishlist into their account on login.",
     stack: [
       ".NET 10",
       "ASP.NET Core",
@@ -427,8 +427,6 @@ export const projects = [
     ],
     demoUrl: "https://agroguardian-frontend.vercel.app",
     backendUrl: "https://github.com/Adeyemiadigun/AgroGuardian_AI",
-    frontendUrl:
-      "https://github.com/Oriolowo-Mustapha/Agroguardian---Frontend",
     modules: [
       {
         title: "Carbon Credit & MRV Engine",
@@ -565,7 +563,6 @@ export const projects = [
     ],
     demoUrl: "https://ajo-core-frontend-eta.vercel.app",
     backendUrl: "https://github.com/Oriolowo-Mustapha/AjoCore---Backend",
-    frontendUrl: "https://github.com/Adeyemiadigun/AjoCore--Frontend",
     modules: [
       {
         title: "Multi-Scheme Saving Cycles",
@@ -708,6 +705,7 @@ export const projects = [
     category: "Jobs · Backend",
     kind: "Contract",
     image: null,
+    backendOnly: true,
     description:
       "A scalable Node.js (Express) REST API for a job board platform, featuring JWT auth, role-based access, background processing with BullMQ, and Google OAuth.",
     longDescription:
@@ -723,9 +721,6 @@ export const projects = [
       "Swagger",
       "Cloudinary",
     ],
-    demoUrl: "https://resumeefy-jobs-backend-js.onrender.com/",
-    backendUrl:
-      "https://github.com/Resumeefy-Jobs/resumeefy-jobs-backend-js-",
     modules: [
       {
         title: "Multi-Role Marketplace",
@@ -878,9 +873,8 @@ export const projects = [
       "Azure Virtual Machine",
       "Vercel",
     ],
-    demoUrl:
-      "https://instasafe-atfzfsb6c7csbvek.westus3-01.azurewebsites.net",
-    frontendUrl: "https://instasafe-six.vercel.app",
+    demoUrl: "https://instasafe-six.vercel.app",
+    backendUrl: "https://github.com/Oriolowo-Mustapha/Insta-Safe----Backend",
     modules: [
       {
         title: "Escrow Payment Lifecycle",

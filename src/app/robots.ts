@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/" }],
-    sitemap: "https://aphabase.dev/sitemap.xml",
-    host: "https://aphabase.dev",
+    sitemap: "https://oriolowomustapha.me/sitemap.xml",
+    host: "https://oriolowomustapha.me",
   };
 }

@@ -14,7 +14,7 @@ const personLd = {
   jobTitle: site.role,
   description: site.description,
   email: `mailto:${site.email}`,
-  url: "https://aphabase.dev",
+  url: "https://oriolowomustapha.me",
   sameAs: [site.links.github, site.links.linkedin, site.links.twitter],
   address: {
     "@type": "PostalAddress",

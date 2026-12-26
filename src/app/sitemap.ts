@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { projects } from "@/lib/projects";
 
-const BASE = "https://aphabase.dev";
+const BASE = "https://oriolowomustapha.me";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

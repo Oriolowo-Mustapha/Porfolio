@@ -32,6 +32,13 @@ export async function sendMessage(
     return { status: "error", message: "Please fill in every field." };
   }
 
+  if (name.length > 120 || email.length > 254 || message.length > 4000) {
+    return {
+      status: "error",
+      message: "One or more fields exceed the allowed length.",
+    };
+  }
+
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return { status: "error", message: "That email address looks incomplete." };
   }
@@ -44,6 +51,7 @@ export async function sendMessage(
         Accept: "application/json",
       },
       body: JSON.stringify({ name, email, message }),
+      signal: AbortSignal.timeout(10_000),
     });
 
     if (!res.ok) {
