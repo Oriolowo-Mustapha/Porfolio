@@ -14,14 +14,12 @@ import "./globals.css";
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans-face",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   display: "swap",
 });
 
