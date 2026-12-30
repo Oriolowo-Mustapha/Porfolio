@@ -17,7 +17,8 @@ export const site = {
   links: {
     github: "https://github.com/Oriolowo-Mustapha",
     linkedin: "https://www.linkedin.com/in/oriolowo-mustapha-29b769394/",
-    twitter: "https://x.com/Apha_Base",
+    twitter: "https://x.com/aphabase",
+    instagram: "https://www.instagram.com/aphabase?dmpr=cWhla3d6OHcwZ200",
   },
 } as const;
 

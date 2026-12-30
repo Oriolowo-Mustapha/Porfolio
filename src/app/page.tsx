@@ -2,6 +2,7 @@ import { AboutSection } from "@/components/about";
 import { RolesSection } from "@/components/about-sections";
 import { ContactSection } from "@/components/contact";
 import { Hero } from "@/components/hero";
+import { SidequestsSection } from "@/components/sidequests-section";
 import { SkillsShowcase } from "@/components/skills-showcase";
 import { WorkAndHackathons } from "@/components/work-and-hackathons";
 import { site } from "@/lib/site";
@@ -15,7 +16,12 @@ const personLd = {
   description: site.description,
   email: `mailto:${site.email}`,
   url: "https://oriolowomustapha.me",
-  sameAs: [site.links.github, site.links.linkedin, site.links.twitter],
+  sameAs: [
+    site.links.github,
+    site.links.linkedin,
+    site.links.twitter,
+    site.links.instagram,
+  ],
   address: {
     "@type": "PostalAddress",
     addressCountry: "NG",
@@ -48,6 +54,7 @@ export default function Page() {
       <Hero />
       <SkillsShowcase />
       <WorkAndHackathons />
+      <SidequestsSection />
       <RolesSection />
       <AboutSection />
       <ContactSection />

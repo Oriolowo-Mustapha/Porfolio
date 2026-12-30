@@ -3,7 +3,7 @@ export type ProjectModule = {
   detail: string;
 };
 
-export type ProjectKind = "Hackathon" | "Contract" | "Product";
+export type ProjectKind = "Hackathon" | "Contract";
 
 export type Project = {
   slug: string;
@@ -928,69 +928,6 @@ export const projects = [
       },
     ],
   },
-  {
-    slug: "dear-applicant",
-    title: "Dear Applicant",
-    category: "Developer Tools",
-    kind: "Product",
-    coreStack: ["Next.js 16", "TypeScript", "Supabase", "Web Crypto"],
-    image: "/dear-applicant.png",
-    description:
-      "A privacy-first, animated job and hackathon year-in-review that classifies Gmail metadata locally in the browser with AES-256-GCM encryption.",
-    longDescription:
-      "Dear Applicant is a live consumer web product that turns a year of job applications, interviews, rejections, and hackathon submissions into a shareable animated story. Designed around strict privacy, the browser connects directly to Gmail with read-only scoped queries, classifies emails deterministically on-device, and encrypts in-memory metadata with non-exportable Web Crypto AES-256-GCM keys—zero inbox text ever touches the server. Optional shareable links (/recap/<id>) persist only aggregate totals, year, and persona title in Supabase Postgres with Row Level Security, SHA-256 deletion tokens, 7-day auto-expiry, and per-IP rate limiting. It also features an /admin observability dashboard and an automatic free-tier AI commentary fallback chain across OpenRouter, Groq, and Gemini.",
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Supabase",
-      "PostgreSQL",
-      "Row Level Security",
-      "Web Crypto API",
-      "Gmail API",
-      "Google OAuth 2.0",
-      "OpenRouter",
-      "Groq",
-      "Gemini API",
-      "Playwright",
-      "WebKit",
-      "Vercel",
-    ],
-    demoUrl: "https://dearapplicant.live",
-    backendUrl: "https://github.com/Oriolowo-Mustapha/Dear-Applicant",
-    modules: [
-      {
-        title: "Client-Side Gmail Scanner",
-        detail:
-          "Runs paced metadata-only Gmail queries across Primary, Updates, and Sent folders with deduplication, shared backoff retries, and deterministic job and hackathon classification entirely inside the browser.",
-      },
-      {
-        title: "In-Browser Web Crypto Privacy",
-        detail:
-          "Generates non-exportable AES-256-GCM keys per scan to encrypt subject metadata and keyed grouping tags, automatically clearing results on close or after five minutes of inactivity.",
-      },
-      {
-        title: "Opt-In 7-Day Shareable Recaps",
-        detail:
-          "Stores only aggregate counts, year, and persona title in Supabase Postgres under strict RLS with SHA-256 hashed deletion tokens, scheduled 10-minute cleanup, and per-IP rate limiting.",
-      },
-      {
-        title: "Multi-Provider AI Commentary",
-        detail:
-          "Streams bodyless requests to generate fictional recap commentary with automatic timeout failover across OpenRouter (Nemotron), Groq (GPT-OSS-20B), Gemini Flash-Lite, and built-in local decks.",
-      },
-      {
-        title: "Animated Story & Audio Player",
-        detail:
-          "Pairs choreographed recap slides and custom soundtrack cues with reduced-motion defaults, downloadable PNG summary posters, and Nigerian-flavored persona roasts.",
-      },
-      {
-        title: "Observability & Automated QA",
-        detail:
-          "Includes an HttpOnly cookie-protected /admin dashboard for live presence and provider health, verified by unit tests, Playwright Chrome/WebKit e2e suites, and a 1,000-inbox synthetic simulation.",
-      },
-    ],
-  },
 ] as const satisfies readonly Project[];
 
 export type ProjectSlug = (typeof projects)[number]["slug"];
@@ -1003,7 +940,6 @@ export function getProject(slug: string): Project | undefined {
 export const showcaseSlugs = [
   "medloop-ai",
   "ttwins-stitches",
-  "dear-applicant",
   "levvy",
   "patchsignal",
   "farmhand",
