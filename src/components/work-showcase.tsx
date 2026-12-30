@@ -67,7 +67,9 @@ function BookSpreadCard({
                 "rounded-full border px-3 py-1 text-xs font-semibold",
                 project.kind === "Hackathon"
                   ? "border-signal/50 bg-signal-soft text-signal"
-                  : "border-signal-deep/45 bg-paper-tint text-signal-deep",
+                  : project.kind === "Product"
+                    ? "border-ink/25 bg-paper-sunken text-ink"
+                    : "border-signal-deep/45 bg-paper-tint text-signal-deep",
               )}
             >
               {project.kind}

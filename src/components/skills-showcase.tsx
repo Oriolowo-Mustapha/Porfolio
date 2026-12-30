@@ -38,7 +38,7 @@ const SKILLS: readonly SkillItem[] = [
     role: "Full-stack safety",
     logo: "/skills/typescript.svg",
     shipped:
-      "End-to-end typed Next.js apps, Express 5 APIs, Zod schemas, and background workers for PatchSignal, VeriLens, and AgroGuardian AI.",
+      "End-to-end typed Next.js apps, Express 5 APIs, Zod schemas, and background workers for Dear Applicant, PatchSignal, VeriLens, and AgroGuardian AI.",
   },
   {
     id: "nextjs",
@@ -47,7 +47,7 @@ const SKILLS: readonly SkillItem[] = [
     logo: "/skills/nextjs.svg",
     mono: true,
     shipped:
-      "Fast standalone web frontends, same-origin BFF authentication, and interactive dashboards for Levvy, MedLoop AI, FarmHand, and PatchSignal.",
+      "Fast standalone web frontends, same-origin BFF authentication, and interactive dashboards for Dear Applicant, Levvy, MedLoop AI, FarmHand, and PatchSignal.",
   },
   {
     id: "react",
@@ -134,10 +134,10 @@ const SKILLS: readonly SkillItem[] = [
   {
     id: "supabase",
     name: "Supabase",
-    role: "Managed Postgres",
+    role: "Managed Postgres & RLS",
     logo: "/skills/supabase.svg",
     shipped:
-      "Production PgBouncer transaction-pooled database backend for MedLoop AI with automatic SSL and EF Core compatibility.",
+      "Row Level Security shareable recaps for Dear Applicant and PgBouncer transaction-pooled Postgres backend for MedLoop AI.",
   },
   {
     id: "docker",
@@ -178,7 +178,7 @@ const SKILLS: readonly SkillItem[] = [
     role: "E2E & WCAG scans",
     logo: "/skills/playwright.svg",
     shipped:
-      "Automated browser flows and axe WCAG 2.2 AA accessibility suites verifying Levvy (13 suites) and FarmHand (18 flows).",
+      "Automated browser flows and axe WCAG 2.2 AA accessibility suites verifying Dear Applicant (Chrome & WebKit), Levvy (13 suites), and FarmHand (18 flows).",
   },
   {
     id: "vercel",
@@ -187,7 +187,7 @@ const SKILLS: readonly SkillItem[] = [
     logo: "/skills/vercel.svg",
     mono: true,
     shipped:
-      "Continuous production hosting for T Twins Stitches, MedLoop AI, FarmHand, AjoCore, AgroGuardian AI, and this portfolio.",
+      "Continuous production hosting for Dear Applicant, T Twins Stitches, MedLoop AI, FarmHand, AjoCore, AgroGuardian AI, and this portfolio.",
   },
   {
     id: "github",
@@ -263,6 +263,72 @@ const SKILLS: readonly SkillItem[] = [
     shipped:
       "Endpoint collections, webhook replay testing, and auth-flow verification before production deploys.",
   },
+  {
+    id: "sqlserver",
+    name: "SQL Server",
+    role: "Enterprise SQL",
+    logo: "/skills/sqlserver.svg",
+    shipped:
+      "Relational schema design, indexing, stored procedures, and EF Core migrations across enterprise .NET backends.",
+  },
+  {
+    id: "zod",
+    name: "Zod",
+    role: "Schema validation",
+    logo: "/skills/zod.svg",
+    shipped:
+      "Runtime request, form, and environment-variable validation across TypeScript, Next.js, and Express 5 services.",
+  },
+  {
+    id: "vultr",
+    name: "Vultr",
+    role: "Managed cloud",
+    logo: "/skills/vultr.svg",
+    shipped:
+      "Managed PostgreSQL and S3-compatible object storage powering Levvy's live-caption and audio-receipt pipeline.",
+  },
+  {
+    id: "render",
+    name: "Render",
+    role: "API hosting",
+    logo: "/skills/render.svg",
+    mono: true,
+    shipped:
+      "Containerized backend deployments for PatchSignal and MedLoop AI with automated builds and health checks.",
+  },
+  {
+    id: "heroku",
+    name: "Heroku",
+    role: "Cloud deployment",
+    logo: "/skills/heroku.svg",
+    shipped:
+      "Production API hosting and dyno configuration for rapid competition and hackathon backends.",
+  },
+  {
+    id: "telegram",
+    name: "Telegram API",
+    role: "Bot alerts & relays",
+    logo: "/skills/telegram.svg",
+    shipped:
+      "Powers MedLoop AI's rural PHC nurse verification, low-stock reporting, and transfer-delivery relay bot.",
+  },
+  {
+    id: "radixui",
+    name: "Radix UI",
+    role: "Accessible primitives",
+    logo: "/skills/radixui.svg",
+    mono: true,
+    shipped:
+      "Keyboard-navigable dialogs, menus, and accessible UI primitives powering shadcn/ui interfaces.",
+  },
+  {
+    id: "k6",
+    name: "k6",
+    role: "Load testing",
+    logo: "/skills/k6.svg",
+    shipped:
+      "Performance and concurrency stress checks validating FarmHand's booking and payment endpoints under load.",
+  },
 ];
 
 function SkillTile({
@@ -312,8 +378,9 @@ function SkillTile({
 export function SkillsShowcase() {
   const [selected, setSelected] = useState<SkillItem>(SKILLS[1]); // .NET 10 default
 
-  const rowA = SKILLS.slice(0, 15);
-  const rowB = SKILLS.slice(15);
+  const mid = Math.ceil(SKILLS.length / 2);
+  const rowA = SKILLS.slice(0, mid);
+  const rowB = SKILLS.slice(mid);
 
   return (
     <section
