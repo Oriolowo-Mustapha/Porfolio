@@ -53,7 +53,7 @@ function BookSpreadCard({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, x: -120, scale: 0.95, rotate: -3 }}
       transition={{ type: "spring", stiffness: 300, damping: 28 }}
-      className="relative z-30 grid cursor-grab touch-pan-y gap-6 rounded-3xl border border-rule-strong/55 bg-paper-raised p-5 shadow-[0_28px_70px_rgba(0,0,0,0.45)] active:cursor-grabbing sm:p-7 lg:grid-cols-[1.18fr_0.82fr] lg:items-center lg:gap-9"
+      className="relative z-30 grid cursor-grab touch-pan-y gap-6 rounded-3xl border-2 border-rule-strong/65 bg-paper-raised p-5 shadow-[0_28px_70px_rgba(0,0,0,0.45)] active:cursor-grabbing sm:p-7 lg:grid-cols-[1.18fr_0.82fr] lg:items-center lg:gap-9"
     >
       {/* Curved HD screenshot showcase */}
       <ProjectFrame project={project} aspectClass="aspect-[16/10]" />

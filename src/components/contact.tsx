@@ -112,7 +112,7 @@ export function Contact() {
 
         <form
           action={action}
-          className="space-y-5 rounded-3xl border border-rule bg-paper-raised p-6 sm:p-8"
+          className="space-y-5 rounded-3xl border-2 border-rule-strong/55 bg-paper-raised p-6 shadow-[0_18px_46px_rgba(0,0,0,0.22)] sm:p-8"
           noValidate
         >
           <p className="sr-only" aria-hidden>

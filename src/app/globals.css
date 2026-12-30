@@ -94,13 +94,13 @@
   --ink-light: #1A0B07;
   --ink-muted-light: #52362B;
   --ink-faint-light: #7A594A;
-  --rule-light: rgba(26, 11, 7, 0.14);
-  --rule-strong-light: rgba(26, 11, 7, 0.34);
+  --rule-light: rgba(26, 11, 7, 0.22);
+  --rule-strong-light: rgba(26, 11, 7, 0.44);
   --signal-light: #D9440F;
   --signal-deep-light: #B83508;
   --signal-soft-light: rgba(255, 90, 31, 0.12);
   --dock-light: #FFFBF5;
-  --dock-border-light: rgba(217, 68, 15, 0.24);
+  --dock-border-light: rgba(217, 68, 15, 0.36);
   --dock-active-light: rgba(255, 90, 31, 0.16);
   --secondary-light: #F5E6D3;
   --destructive-light: #B91C1C;
@@ -113,13 +113,13 @@
   --ink-dark: #FFE1B8;
   --ink-muted-dark: #C9AD8E;
   --ink-faint-dark: #967B62;
-  --rule-dark: rgba(255, 225, 184, 0.14);
-  --rule-strong-dark: rgba(255, 225, 184, 0.32);
+  --rule-dark: rgba(255, 225, 184, 0.22);
+  --rule-strong-dark: rgba(255, 225, 184, 0.42);
   --signal-dark: #FF5A1F;
   --signal-deep-dark: #FF9B3D;
   --signal-soft-dark: rgba(255, 90, 31, 0.16);
   --dock-dark: #1A0B07;
-  --dock-border-dark: rgba(255, 155, 61, 0.28);
+  --dock-border-dark: rgba(255, 155, 61, 0.42);
   --dock-active-dark: rgba(255, 90, 31, 0.22);
   --secondary-dark: #220F0A;
   --destructive-dark: #F87171;
@@ -747,7 +747,9 @@
   }
 
   .marquee-viewport:hover .marquee-track-left,
-  .marquee-viewport:hover .marquee-track-right {
+  .marquee-viewport:hover .marquee-track-right,
+  .marquee-track-left.marquee-paused,
+  .marquee-track-right.marquee-paused {
     animation-play-state: paused;
   }
 

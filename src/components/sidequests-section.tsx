@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Code2, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { sidequests } from "@/lib/sidequests";
@@ -38,7 +38,7 @@ export function SidequestsSection() {
         <div className="mt-12 space-y-8">
           {sidequests.map((quest, index) => (
             <ScrollReveal key={quest.slug} delay={index * 70}>
-              <article className="group grid gap-7 rounded-3xl border border-rule-strong/55 bg-paper-raised p-5 shadow-[0_22px_60px_rgba(0,0,0,0.22)] transition-[transform,border-color] duration-300 ease-out-expo hover:-translate-y-1 hover:border-signal/55 sm:p-7 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10">
+              <article className="group grid gap-7 rounded-3xl border-2 border-rule-strong/65 bg-paper-raised p-5 shadow-[0_24px_64px_rgba(0,0,0,0.28)] transition-[transform,border-color] duration-300 ease-out-expo hover:-translate-y-1 hover:border-signal/70 sm:p-7 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-10">
                 {/* Preview specimen frame */}
                 <a
                   href={quest.demoUrl}
@@ -91,8 +91,22 @@ export function SidequestsSection() {
                     {quest.description}
                   </p>
 
+                  {/* Live engagement metrics */}
+                  <dl className="mt-6 grid w-full grid-cols-3 gap-3 rounded-2xl border-2 border-rule-strong/45 bg-paper-sunken/80 p-4">
+                    {quest.metrics.map((metric) => (
+                      <div key={metric.label} className="min-w-0">
+                        <dd className="font-display text-2xl font-bold text-ink sm:text-3xl">
+                          {metric.value}
+                        </dd>
+                        <dt className="mt-0.5 font-mono text-[11px] text-ink-faint">
+                          {metric.label}
+                        </dt>
+                      </div>
+                    ))}
+                  </dl>
+
                   {/* 3-item engineering highlights strip */}
-                  <dl className="mt-6 grid w-full gap-3 border-t border-rule pt-5 sm:grid-cols-3">
+                  <dl className="mt-5 grid w-full gap-3 border-t border-rule pt-5 sm:grid-cols-3">
                     {quest.highlights.map((item) => (
                       <div key={item.label} className="min-w-0">
                         <dt className="font-mono text-[11px] font-medium text-signal-deep">
@@ -117,7 +131,7 @@ export function SidequestsSection() {
                     ))}
                   </ul>
 
-                  {/* Actions */}
+                  {/* Action */}
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <a
                       href={quest.demoUrl}
@@ -127,15 +141,6 @@ export function SidequestsSection() {
                     >
                       Visit live site
                       <ArrowUpRight className="size-4" aria-hidden />
-                    </a>
-                    <a
-                      href={quest.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pressable inline-flex h-11 items-center gap-2 rounded-xl border border-rule bg-paper-sunken px-4 text-sm font-medium text-ink transition-colors hover:border-signal hover:text-signal"
-                    >
-                      <Code2 className="size-4" aria-hidden />
-                      View source
                     </a>
                   </div>
                 </div>

@@ -3,6 +3,11 @@ export type SidequestHighlight = {
   value: string;
 };
 
+export type SidequestMetric = {
+  value: string;
+  label: string;
+};
+
 export type Sidequest = {
   slug: string;
   number: string;
@@ -12,10 +17,10 @@ export type Sidequest = {
   image: string;
   tagline: string;
   description: string;
+  metrics: readonly SidequestMetric[];
   highlights: readonly SidequestHighlight[];
   stack: readonly string[];
   demoUrl: string;
-  sourceUrl: string;
 };
 
 export const sidequests = [
@@ -30,6 +35,11 @@ export const sidequests = [
       "Your 2026 job hunt and hackathon year, wrapped privately in the browser.",
     description:
       "An animated year-in-review that connects read-only to Gmail, classifies applications and hackathon outcomes locally with non-exportable Web Crypto AES-256-GCM keys, and keeps inbox text off the server. Optional share links store only aggregate totals in Supabase with RLS and auto-expire in seven days.",
+    metrics: [
+      { value: "441", label: "Total visits" },
+      { value: "87", label: "Recaps played" },
+      { value: "49", label: "Gmail scans" },
+    ],
     highlights: [
       {
         label: "Zero-server inbox privacy",
@@ -54,6 +64,5 @@ export const sidequests = [
       "Playwright",
     ],
     demoUrl: "https://dearapplicant.live",
-    sourceUrl: "https://github.com/Oriolowo-Mustapha/Dear-Applicant",
   },
 ] as const satisfies readonly Sidequest[];

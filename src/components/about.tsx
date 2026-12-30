@@ -63,7 +63,7 @@ export function AboutSection() {
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-16">
           {/* Left: Circular DP portrait + origin + moved stats */}
-          <ScrollReveal className="rounded-3xl border border-rule bg-paper-raised p-6 sm:p-7">
+          <ScrollReveal className="rounded-3xl border-2 border-rule-strong/55 bg-paper-raised p-6 shadow-[0_18px_46px_rgba(0,0,0,0.22)] sm:p-7">
             <div className="flex items-center gap-5">
               <div className="relative size-24 shrink-0 overflow-hidden rounded-full border-2 border-signal/55 bg-paper-sunken sm:size-28">
                 <Image

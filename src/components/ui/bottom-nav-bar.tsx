@@ -90,8 +90,8 @@ export function BottomNavBar({
       aria-label="Primary"
       className={cn(
         "pill-enter flex items-center gap-0.5 rounded-full p-1.5",
-        "border border-dock-border bg-dock/85 backdrop-blur-xl",
-        "shadow-[var(--dock-shadow)]",
+        "border-2 border-dock-border bg-dock/95 backdrop-blur-xl",
+        "shadow-[0_12px_32px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,225,184,0.08)]",
         stickyBottom
           ? "fixed inset-x-0 bottom-4 z-40 mx-auto w-fit max-w-[95vw]"
           : "relative z-30",
